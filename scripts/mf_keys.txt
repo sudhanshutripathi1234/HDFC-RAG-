@@ -1,0 +1,199 @@
+TOP KEYS:
+actions
+additional_details
+allotment_date
+alternate_scheme_type
+amc
+amc_info
+amc_page_url
+analysis
+aum
+available_for_investment
+base_expense_ratio
+benchmark
+benchmark_name
+blocked_reason
+brochure_link
+category
+category_info
+closed_date
+closed_scheme
+conditional_maximum_purchase_amount_details
+conditional_maximum_sip_amount_details
+crisil_rating
+description
+direct_scheme_code
+dividend
+doc_required
+exit_load
+expense_ratio
+face_value
+fund_events
+fund_house
+fund_manager
+fund_manager_details
+fund_name
+fund_news
+groww_rating
+groww_scheme_code
+historic_exit_loads
+historic_fund_expense
+holdings
+investment_date_configs
+is_additional_check_req
+is_prime_investment_allowed
+isin
+launch_date
+lock_in
+logo_url
+lumpsum_allowed
+max_sip_investment
+meta_desc
+meta_robots
+meta_title
+min_investment_amount
+min_sip_investment
+min_withdrawal
+mini_additional_investment
+nav
+nav_date
+nfo_image_url
+nfo_risk
+peerComparison
+plan_type
+portfolio_turnover
+primary_action
+prod_code
+purchase_multiplier
+redemption_amount_multiple
+redemption_qty_multiplier
+registrar_agent
+regular_search_id
+restricted_tax_statuses
+return_stats
+rta_details
+rta_scheme_code
+scheme_code
+scheme_info_link
+scheme_name
+scheme_type
+search_id
+sid_url
+simple_return
+sip_allowed
+sip_multiplier
+sip_return
+stamp_duty
+stats
+stp_details
+stp_flag
+sub_category
+sub_sub_category
+super_category
+switch_flag
+swp_details
+swp_flag
+swp_frequencies
+unique_groww_scheme_code
+video_url
+
+HITS:
+stp_details.amc_code => 'HDFCMutualFund_MF'
+stp_details.amc_name => 'HDFC MUTUAL FUND'
+stp_details.bse_scheme_code => 'MCOGT-GR'
+stp_details.scheme_name => 'HDFC MID CAP FUND - DIRECT PLAN - GROWTH OPTION'
+stp_details.scheme_type => 'EQUITY'
+swp_details.amc_code => 'HDFCMutualFund_MF'
+swp_details.amc_name => 'HDFC MUTUAL FUND'
+swp_details.bse_scheme_code => 'MCOGT-GR'
+swp_details.scheme_name => 'HDFC MID CAP FUND - DIRECT PLAN - GROWTH OPTION'
+swp_details.scheme_type => 'EQUITY'
+investment_date_configs[0].sip_start_date_time => None
+investment_date_configs[0].sip_end_date_time => None
+investment_date_configs[0].scheme_type => 'NORMAL'
+scheme_info_link => None
+nfo_risk => 'Moderately High'
+amc => 'HDFC'
+scheme_code => '118989'
+direct_scheme_code => '118989'
+scheme_name => 'HDFC Mid Cap Fund Direct Growth'
+min_investment_amount => 100
+fund_house => 'HDFC Mutual Fund'
+fund_manager => 'Chirag Setalvad'
+sip_multiplier => 1
+category => 'Equity'
+rta_scheme_code => 'HMCOGT'
+exit_load => 'Exit load of 1% if redeemed within 1 year.'
+sub_category => 'Mid Cap'
+benchmark => 'NIFTY Midcap 150 TRI'
+benchmark_name => 'NIFTY Midcap 150 Total Return Index'
+expense_ratio => '0.73'
+base_expense_ratio => '0.59'
+super_category => 'HDFC Mid Cap Fund'
+sub_sub_category => ''
+min_sip_investment => 100
+max_sip_investment => 999999999
+min_withdrawal => 100
+analysis[0].scheme_code => '118989'
+amc_info => dict
+amc_info.amc => 'HDFC'
+amc_info.vro_amc_id => None
+amc_info.vro_amc_short_name => None
+category_info => dict
+category_info.category => 'Equity'
+category_info.category_helper_text => 'Invests in stocks as per Contrarian investment strategy'
+return_stats[0].scheme_code => '118989'
+return_stats[0].risk_rating => None
+return_stats[0].risk => 'Very High'
+sip_allowed => True
+holdings[0].scheme_code => '118989'
+nav => 232.014
+nav_date => '27-Nov-2026'
+scheme_type => 'Growth'
+alternate_scheme_type => None
+fund_manager_details => list
+fund_manager_details[0].scheme_code => '118989'
+fund_manager_details[0].funds_managed => list
+fund_manager_details[0].funds_managed[0].scheme_name => 'HDFC Mid Cap Fund Direct Growth'
+fund_manager_details[0].funds_managed[0].scheme_code => '118989'
+fund_news => None
+fund_events => None
+amc_page_url => 'https://groww.in/mutual-funds/amc/hdfc-mutual-funds'
+groww_scheme_code => 'INF179K01XQ0'
+sip_return => dict
+sip_return.scheme_code => '118989'
+sip_return.risk_rating => None
+sip_return.risk => None
+simple_return.scheme_code => '118989'
+simple_return.risk_rating => None
+simple_return.risk => None
+lock_in => dict
+historic_exit_loads => list
+historic_fund_expense => list
+historic_fund_expense[0].expense_ratio => 0.73
+historic_fund_expense[0].base_expense_ratio => 0.59
+closed_scheme => False
+conditional_maximum_sip_amount_details => None
+unique_groww_scheme_code => None
+blocked_reason => None
+fund_name => 'HDFC Mid Cap Fund'
+peerComparison[0].scheme_search => None
+peerComparison[0].category => 'Equity'
+peerComparison[0].sub_category => 'Mid Cap'
+peerComparison[0].sub_sub_category => ''
+peerComparison[0].min_investment => 100
+peerComparison[0].risk_rating => None
+peerComparison[0].super_category => 'Invesco India Mid Cap Fund'
+peerComparison[0].scheme_name => 'Invesco India Mid Cap Fund Direct Growth'
+peerComparison[0].fund_manager => 'Vinay Paharia'
+peerComparison[0].fund_house => 'Invesco Mutual Fund'
+peerComparison[0].scheme_code => '120403'
+peerComparison[0].direct_scheme_code => '120403'
+peerComparison[0].risk => 'Very High'
+peerComparison[0].min_sip_investment => 100
+peerComparison[0].sip_allowed => True
+peerComparison[0].scheme_type => 'Growth'
+peerComparison[0].groww_scheme_code => 'INF205K01MV6'
+peerComparison[0].expense_ratio => '0.74'
+peerComparison[0].base_expense_ratio => '0.47'
+peerComparison[0].fund_name => 'Invesco India Mid Cap Fund'

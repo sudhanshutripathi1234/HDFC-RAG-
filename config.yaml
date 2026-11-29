@@ -1,0 +1,53 @@
+amc: HDFC
+disclaimer: "Facts-only. No investment advice."
+
+schemes:
+  - key: hdfc-mid-cap
+    name: HDFC Mid Cap Fund (Direct Growth)
+    url: https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth
+  - key: hdfc-small-cap
+    name: HDFC Small Cap Fund (Direct Growth)
+    url: https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth
+  - key: hdfc-large-cap
+    name: HDFC Large Cap Fund (Direct Growth)
+    url: https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth
+  - key: hdfc-silver-fof
+    name: HDFC Silver ETF FoF (Direct Growth)
+    url: https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth
+  - key: hdfc-multi-cap
+    name: HDFC Multi Cap Fund (Direct Growth)
+    url: https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  chunks_path: data/processed/chunks.json
+  chroma_dir: data/chroma
+
+retrieval:
+  top_k: 4
+  min_score: 0.35
+
+generation:
+  max_sentences: 3
+  temperature: 0.0
+
+embeddings:
+  # Short atomic facts (~12–47 words); MiniLM is enough — no need for larger models
+  model_name: sentence-transformers/all-MiniLM-L6-v2
+  collection_name: mf_facts
+  # Vectors use prefixed text; Chroma documents stay as display chunk text
+  prefix_fact_type: true
+  prefix_scheme_name: true
+  space: cosine
+
+education_links:
+  amfi: https://www.amfiindia.com/
+  sebi: https://investor.sebi.gov.in/
+
+process_docs:
+  default_text: >-
+    You can download mutual fund statements and capital gains reports from your
+    distributor or AMC investor portal (for Groww users: Profile → Reports).
+    Always verify the latest process on the official AMC or platform help pages.
+  default_url: https://groww.in/help
