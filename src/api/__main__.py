@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+
 import uvicorn
 
 
@@ -14,7 +16,9 @@ def main() -> None:
         print(f"generation: {settings['provider']} / {settings['model']}")
     else:
         print("generation: local (add OPENAI_API_KEY or GROQ_API_KEY to .env)")
-    uvicorn.run("src.api.app:app", host="127.0.0.1", port=8000, reload=False)
+    host = os.getenv("HOST", "0.0.0.0")
+    port = int(os.getenv("PORT", "8000"))
+    uvicorn.run("src.api.app:app", host=host, port=port, reload=False)
 
 
 if __name__ == "__main__":

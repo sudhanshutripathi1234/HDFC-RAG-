@@ -34,8 +34,10 @@ def build_embed_text(chunk: Dict[str, Any]) -> str:
 def _embedding_function(config: Dict[str, Any]):
     from chromadb.utils import embedding_functions
 
+    # Force CPU — avoids torch meta-tensor / CUDA probe issues on Railway & Windows.
     return embedding_functions.SentenceTransformerEmbeddingFunction(
-        model_name=config["embeddings"]["model_name"]
+        model_name=config["embeddings"]["model_name"],
+        device="cpu",
     )
 
 

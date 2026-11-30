@@ -20,6 +20,19 @@ MVP scope is frozen at these five schemes.
 
 ---
 
+## Deploy (Railway)
+
+1. Connect the GitHub repo `HDFC-RAG-` in Railway  
+2. Set env var `GROQ_API_KEY` (optional but recommended)  
+3. Start command (auto via `Procfile` / `railway.toml`):  
+   `uvicorn main:app --host 0.0.0.0 --port $PORT`  
+4. Health check: `/health`  
+5. Python: **3.11** (`.python-version`) — avoid Railpack’s default 3.13 with torch  
+
+If Railpack still fails on image prepare, switch the service builder to **Dockerfile**.
+
+---
+
 ## Quick start (install → ingest → API → UI)
 
 ```bash

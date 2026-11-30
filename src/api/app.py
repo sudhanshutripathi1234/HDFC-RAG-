@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import os
+from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
@@ -20,7 +21,33 @@ from src.rag.pii import redact_pii
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 logger = logging.getLogger("mf_faq.api")
 
-app = FastAPI(title="Mutual Fund FAQ Assistant", docs_url="/docs")
+
+def _ensure_vector_index() -> None:
+    """Build Chroma from chunks.json when the index is missing (Railway ephemeral disk)."""
+    from src.ingest.index import get_collection, index_chunks
+
+    cfg = load_config()
+    chunks_path = resolve_path(cfg["paths"]["chunks_path"])
+    if not chunks_path.exists():
+        raise RuntimeError(f"Missing corpus chunks at {chunks_path}")
+
+    _, collection = get_collection(cfg)
+    count = collection.count()
+    expected = len(cfg.get("schemes", [])) * 11
+    if count < expected:
+        logger.info("chroma empty/incomplete (%s/%s) — indexing from chunks.json", count, expected)
+        index_chunks(config=cfg)
+    else:
+        logger.info("chroma ready (%s vectors)", count)
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    _ensure_vector_index()
+    yield
+
+
+app = FastAPI(title="Mutual Fund FAQ Assistant", docs_url="/docs", lifespan=lifespan)
 app.mount("/assets", StaticFiles(directory=STATIC_DIR / "assets"), name="assets")
 
 
