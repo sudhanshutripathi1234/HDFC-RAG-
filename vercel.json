@@ -1,9 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
+  "framework": null,
+  "installCommand": "echo skip-install",
   "buildCommand": "node scripts/write-web-config.js",
   "outputDirectory": "web",
-  "framework": null,
   "rewrites": [
     { "source": "/", "destination": "/index.html" }
   ],
