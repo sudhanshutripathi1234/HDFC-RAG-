@@ -155,9 +155,9 @@ Evidence from the current **55** chunks:
 
 ### Done when
 
-- [ ] Factual answers meet format + citation rules
-- [ ] Advisory / ranking / returns / PII cases all refuse correctly
-- [ ] Weak retrieval does not hallucinate numbers
+- [x] Factual answers meet format + citation rules
+- [x] Advisory / ranking / returns / PII cases all refuse correctly
+- [x] Weak retrieval does not hallucinate numbers
 
 ---
 
@@ -187,15 +187,15 @@ Evidence from the current **55** chunks:
 
 ### UI checklist
 
-- [ ] Disclaimer visible: `Facts-only. No investment advice.`
-- [ ] Three examples (e.g. expense ratio, exit load, riskometer)
-- [ ] Advisory path visibly refuses in the UI
+- [x] Disclaimer visible: `Facts-only. No investment advice.`
+- [x] Three examples (e.g. expense ratio, exit load, riskometer)
+- [x] Advisory path visibly refuses in the UI
 
 ### Done when
 
-- [ ] Health + chat work over HTTP
-- [ ] Full ask → answer flow works from the UI
-- [ ] No login, chat DB, or PII collection surfaces
+- [x] Health + chat work over HTTP
+- [x] Full ask → answer flow works from the UI
+- [x] No login, chat DB, or PII collection surfaces
 
 ---
 
@@ -223,9 +223,9 @@ Evidence from the current **55** chunks:
 
 ### Done when
 
-- [ ] Golden tests green
-- [ ] README alone can run the demo (install → ingest → API → UI)
-- [ ] Known limitations documented; MVP scope frozen (5 schemes)
+- [x] Golden tests green
+- [x] README alone can run the demo (install → ingest → API → UI)
+- [x] Known limitations documented; MVP scope frozen (5 schemes)
 
 ---
 
@@ -261,4 +261,4 @@ Multi-AMC · user accounts · chat history · return calculators · fund ranking
 
 ## Next Action
 
-Start **Phase 1**: scaffold the repo and `config.yaml`, then ingest the five HDFC scheme URLs from `idea.md`.
+**Phase 4 complete.** Run `pytest tests/test_phase4_golden.py -q`, then `python -m src.api` for the demo. Re-ingest with `python -m src.scheduler.refresh` before demos so `last_updated` stays honest.

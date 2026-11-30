@@ -25,12 +25,25 @@ paths:
   chroma_dir: data/chroma
 
 retrieval:
+  # Exact ID when scheme+fact known; else prefixed MiniLM query + metadata cascade
   top_k: 4
-  min_score: 0.35
+  candidate_k: 12
+  # Real in-corpus similarities are typically ~0.55–0.92; 0.35 was too permissive
+  min_score: 0.45
 
 generation:
   max_sentences: 3
   temperature: 0.0
+  # Groq free-tier target: ~≤200 tokens/call → fits 8K TPM / 200K TPD / 1K RPD.
+  # auto prefers GROQ_API_KEY (gpt-oss-120b), else OPENAI_API_KEY. No key = local.
+  provider: auto
+  openai_model: gpt-4o-mini
+  groq_model: openai/gpt-oss-120b
+  max_tokens: 160          # completion cap (3 sentences + Source URL + footer)
+  context_chunks: 1        # only the top retrieved atomic fact in the prompt
+  max_question_chars: 240  # truncate long inputs before prompting
+  skip_llm_on_exact_match: true  # exact scheme+fact ID → local template (0 tokens)
+
 
 embeddings:
   # Short atomic facts (~12–47 words); MiniLM is enough — no need for larger models
@@ -51,3 +64,13 @@ process_docs:
     distributor or AMC investor portal (for Groww users: Profile → Reports).
     Always verify the latest process on the official AMC or platform help pages.
   default_url: https://groww.in/help
+
+# Daily corpus refresh via GitHub Actions (.github/workflows/corpus-refresh.yml).
+# Cron is UTC-only: 05:00 UTC == 10:30 Asia/Kolkata (IST).
+scheduler:
+  timezone: Asia/Kolkata
+  local_time: "10:30"
+  cron_utc: "0 5 * * *"
+  fetch_retries: 3
+  fetch_backoff_sec: 2.0
+

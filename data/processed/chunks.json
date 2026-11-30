@@ -9,7 +9,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.583891+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.120643+00:00",
     "confidence": "high",
     "raw_value": "0.73% (as of 2026-11-27)"
   },
@@ -23,7 +23,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.583891+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.120643+00:00",
     "confidence": "high",
     "raw_value": "Exit load of 1% if redeemed within 1 year."
   },
@@ -37,7 +37,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.583891+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.120643+00:00",
     "confidence": "high",
     "raw_value": "\u20b9100"
   },
@@ -51,7 +51,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.583891+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.120643+00:00",
     "confidence": "high",
     "raw_value": "Not applicable (scheme is not an ELSS / tax-saver fund)."
   },
@@ -65,7 +65,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.583891+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.120643+00:00",
     "confidence": "high",
     "raw_value": "Very High"
   },
@@ -79,7 +79,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.583891+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.120643+00:00",
     "confidence": "high",
     "raw_value": "NIFTY Midcap 150 Total Return Index"
   },
@@ -93,7 +93,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.583891+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.120643+00:00",
     "confidence": "high",
     "raw_value": "Equity"
   },
@@ -107,7 +107,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.583891+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.120643+00:00",
     "confidence": "high",
     "raw_value": "Mid Cap"
   },
@@ -121,7 +121,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.583891+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.120643+00:00",
     "confidence": "high",
     "raw_value": "\u20b9232.014 (as of 2026-11-27)"
   },
@@ -131,11 +131,11 @@
     "scheme_name": "HDFC Mid Cap Fund (Direct Growth)",
     "amc": "HDFC",
     "fact_type": "process_docs",
-    "text": "For HDFC Mid Cap Fund (Direct Growth), how to download statements or capital gains reports: You can download mutual fund statements and capital gains reports from your distributor or AMC investor portal (for Groww users: Profile \u2192 Reports). Always verify the latest process on the official AMC or platform help pages. More help: https://groww.in/help.",
-    "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+    "text": "For HDFC Mid Cap Fund (Direct Growth), statements and capital gains reports can be downloaded from your distributor or AMC investor portal (Groww users: Profile \u2192 Reports).",
+    "source_url": "https://groww.in/help",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.583891+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.120643+00:00",
     "confidence": "high",
     "raw_value": "You can download mutual fund statements and capital gains reports from your distributor or AMC investor portal (for Groww users: Profile \u2192 Reports). Always verify the latest process on the official AMC or platform help pages."
   },
@@ -145,11 +145,11 @@
     "scheme_name": "HDFC Mid Cap Fund (Direct Growth)",
     "amc": "HDFC",
     "fact_type": "factsheet_link",
-    "text": "For official scheme documents and performance factsheets for HDFC Mid Cap Fund (Direct Growth), see https://www.hdfcfund.com.",
-    "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+    "text": "Official scheme documents and performance factsheets for HDFC Mid Cap Fund (Direct Growth) are published on the AMC website.",
+    "source_url": "https://www.hdfcfund.com",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.583891+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.120643+00:00",
     "confidence": "high",
     "raw_value": "https://www.hdfcfund.com"
   },
@@ -163,7 +163,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.615780+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.144685+00:00",
     "confidence": "high",
     "raw_value": "0.79% (as of 2026-11-27)"
   },
@@ -177,7 +177,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.615780+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.144685+00:00",
     "confidence": "high",
     "raw_value": "Exit load of 1% if redeemed within 1 year"
   },
@@ -191,7 +191,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.615780+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.144685+00:00",
     "confidence": "high",
     "raw_value": "\u20b9100"
   },
@@ -205,7 +205,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.615780+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.144685+00:00",
     "confidence": "high",
     "raw_value": "Not applicable (scheme is not an ELSS / tax-saver fund)."
   },
@@ -219,7 +219,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.615780+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.144685+00:00",
     "confidence": "high",
     "raw_value": "Very High"
   },
@@ -233,7 +233,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.615780+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.144685+00:00",
     "confidence": "high",
     "raw_value": "BSE 250 SmallCap Total Return Index"
   },
@@ -247,7 +247,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.615780+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.144685+00:00",
     "confidence": "high",
     "raw_value": "Equity"
   },
@@ -261,7 +261,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.615780+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.144685+00:00",
     "confidence": "high",
     "raw_value": "Small Cap"
   },
@@ -275,7 +275,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.615780+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.144685+00:00",
     "confidence": "high",
     "raw_value": "\u20b9155.445 (as of 2026-11-27)"
   },
@@ -285,11 +285,11 @@
     "scheme_name": "HDFC Small Cap Fund (Direct Growth)",
     "amc": "HDFC",
     "fact_type": "process_docs",
-    "text": "For HDFC Small Cap Fund (Direct Growth), how to download statements or capital gains reports: You can download mutual fund statements and capital gains reports from your distributor or AMC investor portal (for Groww users: Profile \u2192 Reports). Always verify the latest process on the official AMC or platform help pages. More help: https://groww.in/help.",
-    "source_url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
+    "text": "For HDFC Small Cap Fund (Direct Growth), statements and capital gains reports can be downloaded from your distributor or AMC investor portal (Groww users: Profile \u2192 Reports).",
+    "source_url": "https://groww.in/help",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.615780+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.144685+00:00",
     "confidence": "high",
     "raw_value": "You can download mutual fund statements and capital gains reports from your distributor or AMC investor portal (for Groww users: Profile \u2192 Reports). Always verify the latest process on the official AMC or platform help pages."
   },
@@ -299,11 +299,11 @@
     "scheme_name": "HDFC Small Cap Fund (Direct Growth)",
     "amc": "HDFC",
     "fact_type": "factsheet_link",
-    "text": "For official scheme documents and performance factsheets for HDFC Small Cap Fund (Direct Growth), see https://www.hdfcfund.com.",
-    "source_url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
+    "text": "Official scheme documents and performance factsheets for HDFC Small Cap Fund (Direct Growth) are published on the AMC website.",
+    "source_url": "https://www.hdfcfund.com",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.615780+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.144685+00:00",
     "confidence": "high",
     "raw_value": "https://www.hdfcfund.com"
   },
@@ -317,7 +317,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.617517+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.162036+00:00",
     "confidence": "high",
     "raw_value": "0.99% (as of 2026-11-27)"
   },
@@ -331,7 +331,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.617517+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.162036+00:00",
     "confidence": "high",
     "raw_value": "Exit load of 1% if redeemed within 1 year"
   },
@@ -345,7 +345,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.617517+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.162036+00:00",
     "confidence": "high",
     "raw_value": "\u20b9100"
   },
@@ -359,7 +359,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.617517+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.162036+00:00",
     "confidence": "high",
     "raw_value": "Not applicable (scheme is not an ELSS / tax-saver fund)."
   },
@@ -373,7 +373,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.617517+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.162036+00:00",
     "confidence": "high",
     "raw_value": "Very High"
   },
@@ -387,7 +387,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.617517+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.162036+00:00",
     "confidence": "high",
     "raw_value": "NIFTY 100 Total Return Index"
   },
@@ -401,7 +401,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.617517+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.162036+00:00",
     "confidence": "high",
     "raw_value": "Equity"
   },
@@ -415,7 +415,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.617517+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.162036+00:00",
     "confidence": "high",
     "raw_value": "Large Cap"
   },
@@ -429,7 +429,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.617517+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.162036+00:00",
     "confidence": "high",
     "raw_value": "\u20b91283.744 (as of 2026-11-27)"
   },
@@ -439,11 +439,11 @@
     "scheme_name": "HDFC Large Cap Fund (Direct Growth)",
     "amc": "HDFC",
     "fact_type": "process_docs",
-    "text": "For HDFC Large Cap Fund (Direct Growth), how to download statements or capital gains reports: You can download mutual fund statements and capital gains reports from your distributor or AMC investor portal (for Groww users: Profile \u2192 Reports). Always verify the latest process on the official AMC or platform help pages. More help: https://groww.in/help.",
-    "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+    "text": "For HDFC Large Cap Fund (Direct Growth), statements and capital gains reports can be downloaded from your distributor or AMC investor portal (Groww users: Profile \u2192 Reports).",
+    "source_url": "https://groww.in/help",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.617517+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.162036+00:00",
     "confidence": "high",
     "raw_value": "You can download mutual fund statements and capital gains reports from your distributor or AMC investor portal (for Groww users: Profile \u2192 Reports). Always verify the latest process on the official AMC or platform help pages."
   },
@@ -453,11 +453,11 @@
     "scheme_name": "HDFC Large Cap Fund (Direct Growth)",
     "amc": "HDFC",
     "fact_type": "factsheet_link",
-    "text": "For official scheme documents and performance factsheets for HDFC Large Cap Fund (Direct Growth), see https://www.hdfcfund.com.",
-    "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+    "text": "Official scheme documents and performance factsheets for HDFC Large Cap Fund (Direct Growth) are published on the AMC website.",
+    "source_url": "https://www.hdfcfund.com",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.617517+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.162036+00:00",
     "confidence": "high",
     "raw_value": "https://www.hdfcfund.com"
   },
@@ -471,7 +471,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.633929+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.183298+00:00",
     "confidence": "high",
     "raw_value": "0.22% (as of 2026-11-27)"
   },
@@ -485,7 +485,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.633929+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.183298+00:00",
     "confidence": "high",
     "raw_value": "Exit load of 1%, if redeemed within 15 days."
   },
@@ -499,7 +499,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.633929+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.183298+00:00",
     "confidence": "high",
     "raw_value": "\u20b9100"
   },
@@ -513,7 +513,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.633929+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.183298+00:00",
     "confidence": "high",
     "raw_value": "Not applicable (scheme is not an ELSS / tax-saver fund)."
   },
@@ -527,7 +527,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.633929+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.183298+00:00",
     "confidence": "high",
     "raw_value": "Very High"
   },
@@ -541,7 +541,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.633929+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.183298+00:00",
     "confidence": "high",
     "raw_value": "Domestic Price of Silver"
   },
@@ -555,7 +555,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.633929+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.183298+00:00",
     "confidence": "high",
     "raw_value": "Commodities"
   },
@@ -569,7 +569,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.633929+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.183298+00:00",
     "confidence": "high",
     "raw_value": "Silver"
   },
@@ -583,7 +583,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.633929+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.183298+00:00",
     "confidence": "high",
     "raw_value": "\u20b925.5276 (as of 2026-11-27)"
   },
@@ -593,11 +593,11 @@
     "scheme_name": "HDFC Silver ETF FoF (Direct Growth)",
     "amc": "HDFC",
     "fact_type": "process_docs",
-    "text": "For HDFC Silver ETF FoF (Direct Growth), how to download statements or capital gains reports: You can download mutual fund statements and capital gains reports from your distributor or AMC investor portal (for Groww users: Profile \u2192 Reports). Always verify the latest process on the official AMC or platform help pages. More help: https://groww.in/help.",
-    "source_url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
+    "text": "For HDFC Silver ETF FoF (Direct Growth), statements and capital gains reports can be downloaded from your distributor or AMC investor portal (Groww users: Profile \u2192 Reports).",
+    "source_url": "https://groww.in/help",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.633929+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.183298+00:00",
     "confidence": "high",
     "raw_value": "You can download mutual fund statements and capital gains reports from your distributor or AMC investor portal (for Groww users: Profile \u2192 Reports). Always verify the latest process on the official AMC or platform help pages."
   },
@@ -607,11 +607,11 @@
     "scheme_name": "HDFC Silver ETF FoF (Direct Growth)",
     "amc": "HDFC",
     "fact_type": "factsheet_link",
-    "text": "For official scheme documents and performance factsheets for HDFC Silver ETF FoF (Direct Growth), see https://www.hdfcfund.com.",
-    "source_url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
+    "text": "Official scheme documents and performance factsheets for HDFC Silver ETF FoF (Direct Growth) are published on the AMC website.",
+    "source_url": "https://www.hdfcfund.com",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.633929+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.183298+00:00",
     "confidence": "high",
     "raw_value": "https://www.hdfcfund.com"
   },
@@ -625,7 +625,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.649551+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.202730+00:00",
     "confidence": "high",
     "raw_value": "0.95% (as of 2026-11-27)"
   },
@@ -639,7 +639,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.649551+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.202730+00:00",
     "confidence": "high",
     "raw_value": "Exit load of 1% if redeemed within 1 year."
   },
@@ -653,7 +653,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.649551+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.202730+00:00",
     "confidence": "high",
     "raw_value": "\u20b9100"
   },
@@ -667,7 +667,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.649551+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.202730+00:00",
     "confidence": "high",
     "raw_value": "Not applicable (scheme is not an ELSS / tax-saver fund)."
   },
@@ -681,7 +681,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.649551+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.202730+00:00",
     "confidence": "high",
     "raw_value": "Very High"
   },
@@ -695,7 +695,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.649551+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.202730+00:00",
     "confidence": "high",
     "raw_value": "Nifty 500 Multicap 50:25:25 Total Return Index"
   },
@@ -709,7 +709,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.649551+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.202730+00:00",
     "confidence": "high",
     "raw_value": "Equity"
   },
@@ -723,7 +723,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.649551+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.202730+00:00",
     "confidence": "high",
     "raw_value": "Multi Cap"
   },
@@ -737,7 +737,7 @@
     "source_url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.649551+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.202730+00:00",
     "confidence": "high",
     "raw_value": "\u20b920.239 (as of 2026-11-27)"
   },
@@ -747,11 +747,11 @@
     "scheme_name": "HDFC Multi Cap Fund (Direct Growth)",
     "amc": "HDFC",
     "fact_type": "process_docs",
-    "text": "For HDFC Multi Cap Fund (Direct Growth), how to download statements or capital gains reports: You can download mutual fund statements and capital gains reports from your distributor or AMC investor portal (for Groww users: Profile \u2192 Reports). Always verify the latest process on the official AMC or platform help pages. More help: https://groww.in/help.",
-    "source_url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
+    "text": "For HDFC Multi Cap Fund (Direct Growth), statements and capital gains reports can be downloaded from your distributor or AMC investor portal (Groww users: Profile \u2192 Reports).",
+    "source_url": "https://groww.in/help",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.649551+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.202730+00:00",
     "confidence": "high",
     "raw_value": "You can download mutual fund statements and capital gains reports from your distributor or AMC investor portal (for Groww users: Profile \u2192 Reports). Always verify the latest process on the official AMC or platform help pages."
   },
@@ -761,11 +761,11 @@
     "scheme_name": "HDFC Multi Cap Fund (Direct Growth)",
     "amc": "HDFC",
     "fact_type": "factsheet_link",
-    "text": "For official scheme documents and performance factsheets for HDFC Multi Cap Fund (Direct Growth), see https://www.hdfcfund.com.",
-    "source_url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
+    "text": "Official scheme documents and performance factsheets for HDFC Multi Cap Fund (Direct Growth) are published on the AMC website.",
+    "source_url": "https://www.hdfcfund.com",
     "official_url": "https://www.hdfcfund.com",
     "last_updated": "2026-11-27",
-    "retrieved_at": "2026-11-29T11:53:06.649551+00:00",
+    "retrieved_at": "2026-11-30T10:39:06.202730+00:00",
     "confidence": "high",
     "raw_value": "https://www.hdfcfund.com"
   }

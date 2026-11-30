@@ -38,10 +38,12 @@ SENTENCE_TEMPLATES = {
         "The latest NAV for {scheme_name} is {value}."
     ),
     "process_docs": (
-        "For {scheme_name}, how to download statements or capital gains reports: {value}"
+        "For {scheme_name}, statements and capital gains reports can be downloaded "
+        "from your distributor or AMC investor portal (Groww users: Profile → Reports)."
     ),
     "factsheet_link": (
-        "For official scheme documents and performance factsheets for {scheme_name}, see {value}."
+        "Official scheme documents and performance factsheets for {scheme_name} "
+        "are published on the AMC website."
     ),
 }
 
@@ -67,9 +69,14 @@ FACT_LABELS = {
 
 def _chunk_text(fact_type: str, scheme_name: str, value: Optional[str], source_url: str) -> str:
     if value:
-        cleaned = value.rstrip().rstrip(".")
         template = SENTENCE_TEMPLATES[fact_type]
-        text = template.format(scheme_name=scheme_name, value=cleaned)
+        # process_docs / factsheet_link use fixed short templates (no embedded URLs)
+        # so composed answers can keep exactly 1 citation and ≤3 sentences.
+        if fact_type in {"process_docs", "factsheet_link"}:
+            text = template.format(scheme_name=scheme_name)
+        else:
+            cleaned = value.rstrip().rstrip(".")
+            text = template.format(scheme_name=scheme_name, value=cleaned)
         return text if text.endswith(".") else text + "."
     return MISSING_TEMPLATE.format(
         fact_label=FACT_LABELS[fact_type],
@@ -94,8 +101,12 @@ def record_to_chunks(record: Dict[str, Any]) -> List[Dict[str, Any]]:
         value = fields.get(fact_type)
         confidence = "high" if value else "low"
         text = _chunk_text(fact_type, scheme_name, value, source_url)
-        if fact_type == "process_docs" and process_url and value:
-            text = f"{text} More help: {process_url}."
+        # Prefer process help URL / AMC factsheet as the citable link for those facts.
+        cite_url = source_url
+        if fact_type == "process_docs" and process_url:
+            cite_url = process_url
+        elif fact_type == "factsheet_link" and (official_url or value):
+            cite_url = official_url or value
 
         chunk = {
             "id": f"{scheme_key}:{fact_type}:v1",
@@ -104,7 +115,7 @@ def record_to_chunks(record: Dict[str, Any]) -> List[Dict[str, Any]]:
             "amc": amc,
             "fact_type": fact_type,
             "text": text,
-            "source_url": source_url,
+            "source_url": cite_url,
             "official_url": official_url,
             "last_updated": last_updated,
             "retrieved_at": retrieved_at,

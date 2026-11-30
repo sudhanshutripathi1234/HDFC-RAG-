@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -19,6 +20,9 @@ DEFAULT_HEADERS = {
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": "en-IN,en;q=0.9",
 }
+
+DEFAULT_FETCH_RETRIES = 3
+DEFAULT_FETCH_BACKOFF_SEC = 2.0
 
 
 def _raw_dir(config: Dict[str, Any]) -> Path:
@@ -40,10 +44,29 @@ def fetch_scheme(scheme: Dict[str, str], config: Optional[Dict[str, Any]] = None
     out_path = out_dir / f"{stamp}.html"
     latest_path = out_dir / "latest.html"
 
+    scheduler = cfg.get("scheduler") or {}
+    retries = int(scheduler.get("fetch_retries", DEFAULT_FETCH_RETRIES))
+    backoff = float(scheduler.get("fetch_backoff_sec", DEFAULT_FETCH_BACKOFF_SEC))
+
+    last_error: Optional[Exception] = None
+    html = ""
     with httpx.Client(headers=DEFAULT_HEADERS, follow_redirects=True, timeout=45.0) as client:
-        response = client.get(scheme["url"])
-        response.raise_for_status()
-        html = response.text
+        for attempt in range(1, max(1, retries) + 1):
+            try:
+                response = client.get(scheme["url"])
+                response.raise_for_status()
+                html = response.text
+                if len(html) < 1000:
+                    raise ValueError(f"HTML too short ({len(html)} chars) for {scheme['key']}")
+                last_error = None
+                break
+            except Exception as exc:  # network / HTTP / short body
+                last_error = exc
+                print(f"[fetch] retry {attempt}/{retries} {scheme['key']}: {exc}")
+                if attempt < retries:
+                    time.sleep(backoff * attempt)
+    if last_error is not None:
+        raise RuntimeError(f"Failed to fetch {scheme['key']}: {last_error}") from last_error
 
     out_path.write_text(html, encoding="utf-8")
     latest_path.write_text(html, encoding="utf-8")

@@ -1,0 +1,87 @@
+# Daily corpus refresh at 10:30 AM IST (05:00 UTC).
+# GitHub cron can drift by several minutes; use workflow_dispatch to run early.
+name: Corpus refresh
+
+on:
+  schedule:
+    # 10:30 Asia/Kolkata = 05:00 UTC
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+    inputs:
+      skip_fetch:
+        description: "Reuse previously fetched HTML on the runner (debug only)"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: corpus-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: Fetch → parse → chunk
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-scheduler.txt
+
+      - name: Install scheduler deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-scheduler.txt
+
+      - name: Refresh corpus (CI mode)
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          if [ "${{ github.event.inputs.skip_fetch }}" = "true" ]; then
+            python -m src.scheduler.refresh --ci --skip-fetch
+          else
+            python -m src.scheduler.refresh --ci
+          fi
+
+      - name: Show freshness report
+        if: always()
+        run: |
+          if [ -f data/processed/refresh_report.json ]; then
+            python -m json.tool data/processed/refresh_report.json
+          else
+            echo "No refresh_report.json produced"
+          fi
+
+      - name: Upload refresh report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: refresh-report
+          path: data/processed/refresh_report.json
+          if-no-files-found: warn
+
+      - name: Commit updated processed corpus
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Commit only tracked fact files (not the ephemeral refresh_report.json).
+          git add data/processed/hdfc-*.json data/processed/chunks.json
+          if git diff --staged --quiet; then
+            echo "No corpus changes to commit."
+          else
+            git commit -m "chore: refresh mutual-fund corpus ($(date -u +%Y-%m-%d))"
+            git push
+          fi

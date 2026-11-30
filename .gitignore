@@ -9,6 +9,7 @@ venv/
 # Data & index
 data/raw/
 data/chroma/
+data/processed/refresh_report.json
 *.log
 
 # Tests / caches
@@ -22,3 +23,8 @@ Thumbs.db
 
 # Model caches (optional local)
 .cache/
+
+# Design / stitch scratch (not part of the app runtime)
+stitch_*.zip
+stitch_*_extracted/
+*.zip
