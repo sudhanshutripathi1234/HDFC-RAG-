@@ -1,5 +1,7 @@
 # Python
 __pycache__/
+node_modules/
+.next/
 *.py[cod]
 *.egg-info/
 .venv/
@@ -28,3 +30,4 @@ Thumbs.db
 stitch_*.zip
 stitch_*_extracted/
 *.zip
+.vercel

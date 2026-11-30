@@ -25,7 +25,7 @@ MVP scope is frozen at these five schemes.
 | Layer | Host | URL |
 | --- | --- | --- |
 | **API** (FastAPI + Chroma) | Railway | https://hdfc-rag-production.up.railway.app |
-| **UI** (static `web/`) | Vercel | deployed from this repo (`vercel.json` → `web/`) |
+| **UI** (Next.js `frontend/`) | Vercel | https://hdfc-rag-ui.vercel.app |
 
 ### Railway (API)
 
@@ -38,10 +38,12 @@ MVP scope is frozen at these five schemes.
 
 ### Vercel (UI)
 
-1. Import the same GitHub repo  
-2. Framework: Other · Build: `node scripts/write-web-config.js` · Output: `web`  
-3. Optional env `API_BASE` (defaults to Railway production URL)  
-4. UI calls `${API_BASE}/chat` cross-origin  
+1. Root directory: `frontend` · Framework: Next.js  
+2. Optional env `API_BASE` (defaults to the Railway production URL)  
+3. The page calls same-origin `POST /api/chat`, which proxies to Railway `POST /chat`  
+4. Local UI: `cd frontend && npm install && npm run dev`  
+
+The previous static files in `web/` remain for reference. `python -m src.api` still serves the bundled static page for local API checks.
 
 ---
 
