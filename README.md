@@ -20,16 +20,28 @@ MVP scope is frozen at these five schemes.
 
 ---
 
-## Deploy (Railway)
+## Deploy (hybrid: UI on Vercel, API on Railway)
 
-1. Connect the GitHub repo `HDFC-RAG-` in Railway  
-2. Set env var `GROQ_API_KEY` (optional but recommended)  
-3. Start command (auto via `Procfile` / `railway.toml`):  
-   `uvicorn main:app --host 0.0.0.0 --port $PORT`  
-4. Health check: `/health`  
-5. Python: **3.11** (`.python-version`) — avoid Railpack’s default 3.13 with torch  
+| Layer | Host | URL |
+| --- | --- | --- |
+| **API** (FastAPI + Chroma) | Railway | https://hdfc-rag-production.up.railway.app |
+| **UI** (static `web/`) | Vercel | deployed from this repo (`vercel.json` → `web/`) |
 
-If Railpack still fails on image prepare, switch the service builder to **Dockerfile**.
+### Railway (API)
+
+1. Service linked to `sudhanshutripathi1234/HDFC-RAG-`  
+2. Set `GROQ_API_KEY` (optional but recommended)  
+3. Domain target port must match `$PORT` (currently **8080** on production)  
+4. Health: `GET /health` · Chat: `POST /chat`  
+5. CORS allows `*.vercel.app` (override with `CORS_ORIGINS`)  
+6. Prefer **Dockerfile** builder if Railpack fails  
+
+### Vercel (UI)
+
+1. Import the same GitHub repo  
+2. Framework: Other · Build: `node scripts/write-web-config.js` · Output: `web`  
+3. Optional env `API_BASE` (defaults to Railway production URL)  
+4. UI calls `${API_BASE}/chat` cross-origin  
 
 ---
 

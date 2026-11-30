@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <script src="/config.js"></script>
   <style>
     :root {
       --surface: #f5fbf6;
@@ -1801,7 +1802,8 @@
       renderLoading(q);
 
       try {
-        const response = await fetch("/chat", {
+        const apiBase = (window.__API_BASE__ || "").replace(/\/$/, "");
+        const response = await fetch(`${apiBase}/chat`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ question: q }),
