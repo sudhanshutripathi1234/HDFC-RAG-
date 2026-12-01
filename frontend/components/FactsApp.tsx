@@ -342,6 +342,7 @@ export function FactsApp() {
   return (
     <>
       <MarketBackground />
+      <div className="page-shell">
       <div className="app">
         <header className="topbar">
           <div className="topbar-inner">
@@ -383,7 +384,7 @@ export function FactsApp() {
         <main>
           <section id="view-home" className="view home-layout" aria-label="Guided starters" hidden={Boolean(thread)}>
             <div className="home-main">
-              <div>
+              <div className="scheme-panel">
                 <div className="section-label">
                   <span>1. Select Direct Scheme</span>
                   <span className="count-box">5 Active Funds</span>
@@ -734,45 +735,20 @@ export function FactsApp() {
           </section>
         </main>
 
-        <div className="dock" id="dock">
-          <div className="context-bar" hidden={!contextSchemeId && !thread}>
-            <button
-              className={`new-btn${newSpin ? " is-spinning" : ""}`}
-              type="button"
-              aria-label="Start a new question"
-              onClick={() => {
-                setNewSpin(true);
-                window.setTimeout(() => setNewSpin(false), 480);
-                resetHome();
-              }}
-            >
-              <Icon name="restart_alt" className="new-btn-icon" />
-              New
-            </button>
-          </div>
-          <form className="dock-form" onSubmit={onDockSubmit}>
-            <Icon name={loading ? "hourglass_top" : "search"} />
-            <input
-              type="text"
-              maxLength={500}
-              placeholder={thread && !loading ? "Query next factual metric..." : "Ask a factual metric (e.g. exit load)..."}
-              autoComplete="off"
-              value={dockValue}
-              disabled={loading}
-              onChange={(event) => setDockValue(event.target.value)}
-            />
-            <button className="stop-btn" type="button" hidden={!loading} onClick={stopAsk}>
-              <Icon name="stop" fill />
-              Stop
-            </button>
-            <button className="send-btn" type="submit" aria-label="Ask" hidden={loading}>
-              <Icon name="arrow_upward" />
-            </button>
-          </form>
-          <div className="dock-meta">
-            <span><Icon name="verified_user" /> Factual query engine active</span>
-            <span>Zero subjective profiling</span>
-          </div>
+        <div className="context-bar" hidden={!contextSchemeId && !thread}>
+          <button
+            className={`new-btn${newSpin ? " is-spinning" : ""}`}
+            type="button"
+            aria-label="Start a new question"
+            onClick={() => {
+              setNewSpin(true);
+              window.setTimeout(() => setNewSpin(false), 480);
+              resetHome();
+            }}
+          >
+            <Icon name="restart_alt" className="new-btn-icon" />
+            New
+          </button>
         </div>
 
         <nav className="bottom-nav" aria-label="Primary">
@@ -805,6 +781,32 @@ export function FactsApp() {
             </button>
           ))}
         </nav>
+      </div>
+      <div className="dock" id="dock">
+        <form className="dock-form" onSubmit={onDockSubmit}>
+          <Icon name={loading ? "hourglass_top" : "search"} />
+          <input
+            type="text"
+            maxLength={500}
+            placeholder={thread && !loading ? "Query next factual metric..." : "Ask a factual metric (e.g. exit load)..."}
+            autoComplete="off"
+            value={dockValue}
+            disabled={loading}
+            onChange={(event) => setDockValue(event.target.value)}
+          />
+          <button className="stop-btn" type="button" hidden={!loading} onClick={stopAsk}>
+            <Icon name="stop" fill />
+            Stop
+          </button>
+          <button className="send-btn" type="submit" aria-label="Ask" hidden={loading}>
+            <Icon name="arrow_upward" />
+          </button>
+        </form>
+        <div className="dock-meta">
+          <span><Icon name="verified_user" /> Factual query engine active</span>
+          <span>Zero subjective profiling</span>
+        </div>
+      </div>
       </div>
       <div className={`toast${toastOn ? " show" : ""}`} role="status">{toast}</div>
     </>

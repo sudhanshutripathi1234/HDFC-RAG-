@@ -161,7 +161,14 @@
       overflow: hidden; clip: rect(0,0,0,0); border: 0;
     }
 
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      height: 100dvh;
+    }
+
     .app {
+      height: 100dvh;
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
@@ -169,11 +176,11 @@
       margin: 0 auto;
       position: relative;
       z-index: 1;
-      background: color-mix(in srgb, var(--surface) 48%, transparent);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: color-mix(in srgb, var(--surface) 78%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       width: 100%;
-      overflow-x: clip;
+      overflow: hidden;
       box-shadow: 0 0 0 1px color-mix(in srgb, var(--outline-variant) 40%, transparent);
     }
 
@@ -329,14 +336,16 @@
     /* Main */
     main {
       flex: 1;
-      padding: 16px 16px calc(var(--dock-h) + var(--nav-h) + var(--panel-gap) + 24px);
+      min-height: 0;
+      overflow-y: auto;
+      padding: 20px 16px 28px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 20px;
     }
 
     .card {
-      background: color-mix(in srgb, var(--surface-lowest) 62%, transparent);
+      background: color-mix(in srgb, var(--surface-lowest) 94%, transparent);
       border: 1px solid color-mix(in srgb, var(--outline-variant) 65%, transparent);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow);
@@ -382,7 +391,7 @@
 
     .scheme-row {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       overflow-x: auto;
       padding-bottom: 2px;
       scrollbar-width: none;
@@ -445,22 +454,25 @@
       border-color: var(--primary);
       color: var(--primary);
     }
+    .scheme-panel,
     .fact-panel {
-      background: color-mix(in srgb, var(--surface-low) 55%, transparent);
-      border: 1px solid color-mix(in srgb, var(--outline-variant) 50%, transparent);
+      background: color-mix(in srgb, var(--surface-lowest) 94%, transparent);
+      border: 1px solid color-mix(in srgb, var(--outline-variant) 70%, transparent);
       border-radius: var(--radius-lg);
-      padding: 12px;
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
-    .fact-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .fact-panel[hidden] { display: none; }
+    .fact-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
     .fact-chip.selected {
       background: var(--primary-container);
       color: var(--on-primary);
       box-shadow: var(--shadow);
     }
 
-    .composer-card { padding: 14px; }
+    .composer-card { padding: 16px; }
     .composer-meta {
       display: flex;
       justify-content: space-between;
@@ -529,22 +541,22 @@
     #view-home.home-layout {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 20px;
       width: 100%;
     }
     .home-main {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 20px;
       min-width: 0;
     }
     .home-side {
       display: grid;
-      gap: 12px;
+      gap: 16px;
       align-content: start;
     }
     .scope-panel {
-      background: color-mix(in srgb, var(--surface-low) 55%, transparent);
+      background: color-mix(in srgb, var(--surface-lowest) 94%, transparent);
       border: 1px solid color-mix(in srgb, var(--outline-variant) 55%, transparent);
       border-radius: var(--radius-lg);
       overflow: hidden;
@@ -966,31 +978,34 @@
     /* Dock */
     .dock {
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: calc(var(--nav-h) + var(--panel-gap));
-      width: min(760px, 100%);
-      margin-inline: auto;
-      background: color-mix(in srgb, var(--surface) 78%, transparent);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid color-mix(in srgb, var(--outline-variant) 45%, transparent);
-      border-radius: var(--radius-lg);
-      padding: 8px 16px 10px;
-      z-index: 35;
+      right: 16px;
+      bottom: calc(var(--nav-h) + 76px);
+      width: min(340px, calc(100vw - 32px));
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: color-mix(in srgb, var(--surface-lowest) 97%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid color-mix(in srgb, var(--outline-variant) 55%, transparent);
+      border-radius: 18px;
+      padding: 14px;
+      z-index: 45;
       box-sizing: border-box;
-      box-shadow: 0 -4px 18px -8px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 18px 40px -16px rgba(5, 10, 29, 0.45);
     }
     html.dock-has-context {
       --dock-h: var(--dock-h-expanded);
     }
     .context-bar {
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid color-mix(in srgb, var(--outline-variant) 40%, transparent);
+      margin: 4px 16px 12px;
+      padding: 0;
+      border: 0;
     }
     .context-bar[hidden] { display: none; }
     .dock-form {
@@ -1018,21 +1033,19 @@
     .stop-btn:hover { background: var(--error-bg); }
     .stop-btn[hidden] { display: none; }
     .dock-meta {
-      display: flex; justify-content: space-between; gap: 8px;
-      margin-top: 6px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px;
+      margin-top: 2px;
       font-family: var(--mono); font-size: 10px; color: var(--on-surface-variant);
     }
 
     /* Bottom nav */
     .bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      width: min(760px, 100%);
-      margin-inline: auto;
+      position: relative;
+      flex-shrink: 0;
+      width: 100%;
+      margin: 0;
       height: var(--nav-h);
-      background: color-mix(in srgb, var(--surface-lowest) 78%, transparent);
+      background: color-mix(in srgb, var(--surface-lowest) 96%, transparent);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-top: 1px solid color-mix(in srgb, var(--outline-variant) 45%, transparent);
@@ -1050,12 +1063,12 @@
     .nav-item .material-symbols-outlined { font-size: 22px; }
     .toast {
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: calc(var(--nav-h) + var(--dock-h) + var(--panel-gap) + 12px);
+      left: 16px;
+      right: auto;
+      bottom: calc(var(--nav-h) + 88px);
       width: fit-content;
-      max-width: calc(100% - 32px);
-      margin-inline: auto;
+      max-width: min(420px, calc(100% - 32px));
+      margin-inline: 0;
       background: var(--primary-container); color: var(--on-primary);
       padding: 8px 14px; border-radius: 999px;
       font-family: var(--mono); font-size: 11px;
@@ -1065,19 +1078,49 @@
     }
     .toast.show { opacity: 1; }
 
+    @media (max-width: 899px) {
+      main { padding-bottom: 180px; }
+    }
+
     @media (min-width: 768px) {
-      .topbar-inner, main, .notice-strip, .dock { padding-left: 24px; padding-right: 24px; }
+      .topbar-inner, main, .notice-strip { padding-left: 24px; padding-right: 24px; }
       .brand h1 { font-size: 18px; }
     }
 
+    @media (min-width: 900px) {
+      .page-shell {
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+        gap: 16px;
+        padding-right: 16px;
+        box-sizing: border-box;
+      }
+      .app {
+        flex: 1 1 auto;
+        min-width: 0;
+        width: auto;
+        max-width: 1100px;
+        margin: 0;
+      }
+      .dock {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        align-self: flex-end;
+        flex: 0 0 348px;
+        width: 348px;
+        margin-bottom: 16px;
+      }
+      main { padding-bottom: 28px; }
+      .toast { bottom: 28px; }
+    }
+
     @media (min-width: 960px) {
-      .app,
-      .dock,
-      .bottom-nav { max-width: 1100px; width: min(1100px, 100%); }
       #view-home.home-layout {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 300px;
-        gap: 20px;
+        gap: 24px;
         align-items: start;
       }
       .home-side {
