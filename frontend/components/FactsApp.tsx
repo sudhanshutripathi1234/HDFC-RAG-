@@ -387,7 +387,9 @@ export function FactsApp() {
         </header>
 
         <main>
-          <section id="view-home" className="view home-layout" aria-label="Guided starters" hidden={Boolean(thread)}>
+          <div className="console-layout">
+            <div className="console-main">
+          <section id="view-home" className="view" aria-label="Guided starters" hidden={Boolean(thread)}>
             <div className="home-main">
               <div className="scheme-panel">
                 <div className="section-label">
@@ -478,30 +480,6 @@ export function FactsApp() {
                 </p>
               </div>
             </div>
-
-            <aside className="home-side" aria-label="Answer scope">
-              <ScopePanel id="scope-can-body" title="What I can answer" icon="check_circle" tone="can">
-                <p>Supported Direct Facts</p>
-                <ul>
-                  <li>Expense ratio</li>
-                  <li>Exit load timelines</li>
-                  <li>Statutory riskometer</li>
-                  <li>Minimum SIP / Lumpsum</li>
-                  <li>Statutory lock-in periods</li>
-                  <li>Benchmark indices</li>
-                </ul>
-              </ScopePanel>
-              <ScopePanel id="scope-cant-body" title="What I can't answer" icon="block" tone="cant">
-                <p>Refused Subjective Queries</p>
-                <ul>
-                  <li>Investment advice</li>
-                  <li>Return forecasts</li>
-                  <li>Target prices</li>
-                  <li>Peer ranking opinions</li>
-                  <li>Regular plan distributor commissions</li>
-                </ul>
-              </ScopePanel>
-            </aside>
           </section>
 
           <section id="view-thread" className="view" hidden={!thread} aria-live="polite" aria-label="Conversation">
@@ -738,6 +716,57 @@ export function FactsApp() {
               </>
             ) : null}
           </section>
+            </div>
+
+            <aside className="home-side" aria-label="Answer scope">
+              <ScopePanel id="scope-can-body" title="What I can answer" icon="check_circle" tone="can">
+                <p>Supported Direct Facts</p>
+                <ul>
+                  <li>Expense ratio</li>
+                  <li>Exit load timelines</li>
+                  <li>Statutory riskometer</li>
+                  <li>Minimum SIP / Lumpsum</li>
+                  <li>Statutory lock-in periods</li>
+                  <li>Benchmark indices</li>
+                </ul>
+              </ScopePanel>
+              <ScopePanel id="scope-cant-body" title="What I can't answer" icon="block" tone="cant">
+                <p>Refused Subjective Queries</p>
+                <ul>
+                  <li>Investment advice</li>
+                  <li>Return forecasts</li>
+                  <li>Target prices</li>
+                  <li>Peer ranking opinions</li>
+                  <li>Regular plan distributor commissions</li>
+                </ul>
+              </ScopePanel>
+              <div className="dock" id="dock">
+                <form className="dock-form" onSubmit={onDockSubmit}>
+                  <Icon name={loading ? "hourglass_top" : "search"} />
+                  <input
+                    type="text"
+                    maxLength={500}
+                    placeholder={thread && !loading ? "Query next factual metric..." : "Ask a factual metric (e.g. exit load)..."}
+                    autoComplete="off"
+                    value={dockValue}
+                    disabled={loading}
+                    onChange={(event) => setDockValue(event.target.value)}
+                  />
+                  <button className="stop-btn" type="button" hidden={!loading} onClick={stopAsk}>
+                    <Icon name="stop" fill />
+                    Stop
+                  </button>
+                  <button className="send-btn" type="submit" aria-label="Ask" hidden={loading}>
+                    <Icon name="arrow_upward" />
+                  </button>
+                </form>
+                <div className="dock-meta">
+                  <span><Icon name="verified_user" /> Factual query engine active</span>
+                  <span>Zero subjective profiling</span>
+                </div>
+              </div>
+            </aside>
+          </div>
         </main>
 
         <nav className="bottom-nav" aria-label="Primary">
@@ -770,31 +799,6 @@ export function FactsApp() {
             </button>
           ))}
         </nav>
-      </div>
-      <div className="dock" id="dock">
-        <form className="dock-form" onSubmit={onDockSubmit}>
-          <Icon name={loading ? "hourglass_top" : "search"} />
-          <input
-            type="text"
-            maxLength={500}
-            placeholder={thread && !loading ? "Query next factual metric..." : "Ask a factual metric (e.g. exit load)..."}
-            autoComplete="off"
-            value={dockValue}
-            disabled={loading}
-            onChange={(event) => setDockValue(event.target.value)}
-          />
-          <button className="stop-btn" type="button" hidden={!loading} onClick={stopAsk}>
-            <Icon name="stop" fill />
-            Stop
-          </button>
-          <button className="send-btn" type="submit" aria-label="Ask" hidden={loading}>
-            <Icon name="arrow_upward" />
-          </button>
-        </form>
-        <div className="dock-meta">
-          <span><Icon name="verified_user" /> Factual query engine active</span>
-          <span>Zero subjective profiling</span>
-        </div>
       </div>
       </div>
       <div className={`toast${toastOn ? " show" : ""}`} role="status">{toast}</div>

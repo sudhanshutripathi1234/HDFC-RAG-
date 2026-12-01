@@ -565,11 +565,17 @@
     }
     .tip .material-symbols-outlined { color: var(--secondary); font-size: 14px; }
 
-    #view-home.home-layout {
+    .console-layout {
       display: flex;
       flex-direction: column;
       gap: 20px;
       width: 100%;
+    }
+    .console-main {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
     }
     .home-main {
       display: flex;
@@ -581,6 +587,7 @@
       display: grid;
       gap: 16px;
       align-content: start;
+      width: 100%;
     }
     .scope-panel {
       background: color-mix(in srgb, var(--surface-lowest) 94%, transparent);
@@ -1005,25 +1012,22 @@
       .new-btn.is-spinning .new-btn-icon { animation: none; }
     }
 
-    /* Dock */
+    /* Dock — same column/size as scope panels */
     .dock {
-      position: fixed;
-      right: 16px;
-      bottom: calc(var(--nav-h) + 76px);
-      width: min(340px, calc(100vw - 32px));
+      position: relative;
+      width: 100%;
       margin: 0;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      background: color-mix(in srgb, var(--surface-lowest) 97%, transparent);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--surface-lowest) 94%, transparent);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       border: 1px solid color-mix(in srgb, var(--outline-variant) 55%, transparent);
-      border-radius: 18px;
+      border-radius: var(--radius-lg);
       padding: 14px;
-      z-index: 45;
       box-sizing: border-box;
-      box-shadow: 0 18px 40px -16px rgba(5, 10, 29, 0.45);
+      box-shadow: var(--shadow);
     }
     html.dock-has-context {
       --dock-h: var(--dock-h-expanded);
@@ -1083,9 +1087,9 @@
     .nav-item .material-symbols-outlined { font-size: 22px; }
     .toast {
       position: fixed;
-      left: 16px;
-      right: auto;
-      bottom: calc(var(--nav-h) + 88px);
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(var(--nav-h) + 16px);
       width: fit-content;
       max-width: min(420px, calc(100% - 32px));
       margin-inline: 0;
@@ -1098,46 +1102,19 @@
     }
     .toast.show { opacity: 1; }
 
-    @media (max-width: 899px) {
-      main { padding-bottom: 180px; }
-    }
-
     @media (min-width: 768px) {
       .topbar-inner, main, .notice-strip { padding-left: 24px; padding-right: 24px; }
       .brand h1 { font-size: 18px; }
     }
 
     @media (min-width: 900px) {
-      .page-shell {
-        display: flex;
-        align-items: stretch;
-        justify-content: center;
-        gap: 16px;
-        padding-right: 16px;
-        box-sizing: border-box;
-      }
       .app {
-        flex: 1 1 auto;
-        min-width: 0;
-        width: auto;
         max-width: 1100px;
-        margin: 0;
       }
-      .dock {
-        position: relative;
-        right: auto;
-        bottom: auto;
-        align-self: flex-end;
-        flex: 0 0 348px;
-        width: 348px;
-        margin-bottom: 16px;
-      }
-      main { padding-bottom: 28px; }
-      .toast { bottom: 28px; }
     }
 
     @media (min-width: 960px) {
-      #view-home.home-layout {
+      .console-layout {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 300px;
         gap: 24px;
@@ -1146,6 +1123,10 @@
       .home-side {
         position: sticky;
         top: calc(var(--header-h) + 12px);
+        width: 300px;
+      }
+      .dock {
+        width: 100%;
       }
     }
   </style>
@@ -1250,7 +1231,9 @@
 
     <main>
       <!-- HOME -->
-      <section id="view-home" class="view home-layout" aria-label="Guided starters">
+      <div class="console-layout">
+        <div class="console-main">
+      <section id="view-home" class="view" aria-label="Guided starters">
         <div class="home-main">
           <div class="scheme-panel">
             <div class="section-label">
@@ -1288,7 +1271,11 @@
               <span><strong>Tip:</strong> Ask one scheme + one fact (e.g. exit load of Small Cap).</span>
             </p>
           </div>
+        </div>
+      </section>
 
+      <!-- THREAD -->
+      <section id="view-thread" class="view" hidden aria-live="polite" aria-label="Conversation"></section>
         </div>
 
         <aside class="home-side" aria-label="Answer scope">
@@ -1338,11 +1325,26 @@
               </ul>
             </div>
           </section>
-        </aside>
-      </section>
 
-      <!-- THREAD -->
-      <section id="view-thread" class="view" hidden aria-live="polite" aria-label="Conversation"></section>
+          <div class="dock" id="dock">
+            <form class="dock-form" id="dock-form">
+              <span class="material-symbols-outlined" id="dock-icon" style="color:var(--secondary);font-size:20px">search</span>
+              <input id="dock-input" type="text" maxlength="500" placeholder="Ask a factual metric (e.g. exit load)..." autocomplete="off" />
+              <button class="stop-btn" id="stop-btn" type="button" hidden>
+                <span class="material-symbols-outlined fill" style="font-size:18px;color:var(--error)">stop</span>
+                Stop
+              </button>
+              <button class="send-btn" id="dock-send" type="submit" aria-label="Ask">
+                <span class="material-symbols-outlined">arrow_upward</span>
+              </button>
+            </form>
+            <div class="dock-meta">
+              <span><span class="material-symbols-outlined" style="font-size:12px;color:var(--secondary)">verified_user</span> Factual query engine active</span>
+              <span>Zero subjective profiling</span>
+            </div>
+          </div>
+        </aside>
+      </div>
     </main>
 
     <nav class="bottom-nav" aria-label="Primary">
@@ -1363,23 +1365,6 @@
         Filings
       </button>
     </nav>
-  </div>
-  <div class="dock" id="dock">
-    <form class="dock-form" id="dock-form">
-      <span class="material-symbols-outlined" id="dock-icon" style="color:var(--secondary);font-size:20px">search</span>
-      <input id="dock-input" type="text" maxlength="500" placeholder="Ask a factual metric (e.g. exit load)..." autocomplete="off" />
-      <button class="stop-btn" id="stop-btn" type="button" hidden>
-        <span class="material-symbols-outlined fill" style="font-size:18px;color:var(--error)">stop</span>
-        Stop
-      </button>
-      <button class="send-btn" id="dock-send" type="submit" aria-label="Ask">
-        <span class="material-symbols-outlined">arrow_upward</span>
-      </button>
-    </form>
-    <div class="dock-meta">
-      <span><span class="material-symbols-outlined" style="font-size:12px;color:var(--secondary)">verified_user</span> Factual query engine active</span>
-      <span>Zero subjective profiling</span>
-    </div>
   </div>
   </div>
 
