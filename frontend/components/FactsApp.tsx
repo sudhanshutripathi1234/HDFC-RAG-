@@ -234,6 +234,12 @@ export function FactsApp() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  function startNew() {
+    setNewSpin(true);
+    window.setTimeout(() => setNewSpin(false), 480);
+    resetHome();
+  }
+
   function selectScheme(id: SchemeId) {
     setSchemeId(id);
     setFactId(null);
@@ -541,12 +547,20 @@ export function FactsApp() {
 
             {thread?.kind === "answer" ? (
               <>
-                <div className="user-query">
-                  <div className="eyebrow">
-                    <Icon name="record_voice_over" />
-                    Direct Query
+                <div className="card composer-card active-query-panel">
+                  <div className="composer-meta">
+                    <span>Active Query Prompt</span>
+                    <button
+                      className={`new-btn${newSpin ? " is-spinning" : ""}`}
+                      type="button"
+                      aria-label="Start a new question"
+                      onClick={startNew}
+                    >
+                      <Icon name="restart_alt" className="new-btn-icon" />
+                      New
+                    </button>
                   </div>
-                  <p>{thread.question}</p>
+                  <p className="active-query-text">{thread.question}</p>
                 </div>
                 <article className="card answer-card">
                   <div className="answer-head">
@@ -641,16 +655,23 @@ export function FactsApp() {
 
             {thread?.kind === "refusal" ? (
               <>
-                <div className="user-query">
-                  <div className="eyebrow">
-                    <Icon name="person_search" />
-                    Incoming User Query
-                    <span className="pill-tag warn" style={{ marginLeft: "auto" }}>Non-Compliant</span>
+                <div className="card composer-card active-query-panel">
+                  <div className="composer-meta">
+                    <span className="active-query-label">
+                      Active Query Prompt
+                      <span className="pill-tag warn">Non-Compliant</span>
+                    </span>
+                    <button
+                      className={`new-btn${newSpin ? " is-spinning" : ""}`}
+                      type="button"
+                      aria-label="Start a new question"
+                      onClick={startNew}
+                    >
+                      <Icon name="restart_alt" className="new-btn-icon" />
+                      New
+                    </button>
                   </div>
-                  <p style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
-                    <Icon name="do_not_disturb_on" />
-                    <span>{thread.question}</span>
-                  </p>
+                  <p className="active-query-text">{thread.question}</p>
                 </div>
                 <article className={`refusal-card${thread.data.refusal_reason === "insufficient_evidence" || thread.data.refusal_reason === "oos" ? " error-state" : ""}`}>
                   <header>
@@ -718,22 +739,6 @@ export function FactsApp() {
             ) : null}
           </section>
         </main>
-
-        <div className="context-bar" hidden={!contextSchemeId && !thread}>
-          <button
-            className={`new-btn${newSpin ? " is-spinning" : ""}`}
-            type="button"
-            aria-label="Start a new question"
-            onClick={() => {
-              setNewSpin(true);
-              window.setTimeout(() => setNewSpin(false), 480);
-              resetHome();
-            }}
-          >
-            <Icon name="restart_alt" className="new-btn-icon" />
-            New
-          </button>
-        </div>
 
         <nav className="bottom-nav" aria-label="Primary">
           {[

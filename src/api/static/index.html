@@ -487,6 +487,7 @@
     .composer-card { padding: 16px; }
     .composer-meta {
       display: flex;
+      align-items: center;
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 8px;
@@ -497,6 +498,20 @@
       color: var(--on-surface-variant);
     }
     .composer-meta .hint { color: var(--secondary); display: inline-flex; align-items: center; gap: 4px; text-transform: none; letter-spacing: 0; font-size: 11px; }
+    .active-query-panel { margin-bottom: 12px; }
+    .active-query-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .active-query-text {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--primary);
+      line-height: 1.4;
+    }
     .composer-field {
       display: flex;
       align-items: flex-end;
@@ -929,22 +944,25 @@
     }
     .ghost-btn:hover { background: var(--surface-high); }
 
-    /* New button — Animate UI press + icon spin (subtle) */
+    /* New button — compact corner control on Active Query Prompt */
     .new-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 42px;
-      min-width: 200px;
-      padding: 8px 36px;
-      border-radius: 10px;
+      flex-shrink: 0;
+      min-height: 32px;
+      min-width: 0;
+      margin-left: auto;
+      padding: 6px 12px;
+      border-radius: 8px;
       border: 1px solid var(--mint-border);
       background: var(--secondary-container);
       color: var(--primary);
       font-weight: 700;
-      font-size: 12px;
+      font-size: 11px;
       letter-spacing: 0.02em;
-      gap: 8px;
+      text-transform: none;
+      gap: 6px;
       box-shadow: var(--shadow);
       transition:
         background 0.2s cubic-bezier(0.25, 0.1, 0.25, 1),
@@ -966,7 +984,7 @@
       outline-offset: 2px;
     }
     .new-btn-icon {
-      font-size: 20px !important;
+      font-size: 16px !important;
       font-variation-settings: "FILL" 1, "wght" 600, "GRAD" 0, "opsz" 20;
       display: inline-block;
       transform-origin: center;
@@ -1010,16 +1028,6 @@
     html.dock-has-context {
       --dock-h: var(--dock-h-expanded);
     }
-    .context-bar {
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 4px 16px 12px;
-      padding: 0;
-      border: 0;
-    }
-    .context-bar[hidden] { display: none; }
     .dock-form {
       display: flex; align-items: center; gap: 8px;
       background: var(--surface-lowest);
@@ -1337,13 +1345,6 @@
       <section id="view-thread" class="view" hidden aria-live="polite" aria-label="Conversation"></section>
     </main>
 
-    <div class="context-bar" id="context-bar" hidden>
-      <button class="new-btn" id="new-question" type="button" aria-label="Start a new question">
-        <span class="material-symbols-outlined new-btn-icon" aria-hidden="true">restart_alt</span>
-        New
-      </button>
-    </div>
-
     <nav class="bottom-nav" aria-label="Primary">
       <button class="nav-item active" type="button" data-nav="console">
         <span class="material-symbols-outlined fill">query_stats</span>
@@ -1432,8 +1433,6 @@
       dockSend: document.getElementById("dock-send"),
       dockIcon: document.getElementById("dock-icon"),
       stopBtn: document.getElementById("stop-btn"),
-      contextBar: document.getElementById("context-bar"),
-      newQuestion: document.getElementById("new-question"),
       brandLogo: document.getElementById("brand-logo"),
       themeToggle: document.getElementById("theme-toggle"),
       themeIcon: document.getElementById("theme-icon"),
@@ -1479,14 +1478,27 @@
     }
 
     function syncDockSpace() {
-      const open = !els.contextBar.hidden;
-      document.documentElement.classList.toggle("dock-has-context", open);
+      document.documentElement.classList.toggle("dock-has-context", Boolean(state.contextSchemeId) || !els.thread.hidden);
     }
 
     function setContext(schemeId) {
       state.contextSchemeId = schemeId;
-      els.contextBar.hidden = !schemeId;
       syncDockSpace();
+    }
+
+    function startNewQuestion(btn) {
+      if (btn) {
+        btn.classList.remove("is-spinning");
+        void btn.offsetWidth;
+        btn.classList.add("is-spinning");
+        window.setTimeout(() => btn.classList.remove("is-spinning"), 480);
+      }
+      state.schemeId = null;
+      state.factId = null;
+      setContext(null);
+      renderSchemes();
+      renderFacts();
+      showHome();
     }
 
     function showHome() {
@@ -1497,7 +1509,6 @@
       setLoadingUI(false);
       els.dockInput.placeholder = "Ask a factual metric (e.g. exit load)...";
       els.dockInput.value = "";
-      if (!state.contextSchemeId) els.contextBar.hidden = true;
       syncDockSpace();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -1708,12 +1719,15 @@
       const cardId = `ans-${Date.now()}`;
 
       els.thread.innerHTML = `
-        <div class="user-query">
-          <div class="eyebrow">
-            <span class="material-symbols-outlined" style="font-size:14px">record_voice_over</span>
-            Direct Query
+        <div class="card composer-card active-query-panel">
+          <div class="composer-meta">
+            <span>Active Query Prompt</span>
+            <button class="new-btn" type="button" data-new-question aria-label="Start a new question">
+              <span class="material-symbols-outlined new-btn-icon" aria-hidden="true">restart_alt</span>
+              New
+            </button>
           </div>
-          <p>${escapeHtml(question)}</p>
+          <p class="active-query-text">${escapeHtml(question)}</p>
         </div>
         <article class="card answer-card" id="${cardId}">
           <div class="answer-head">
@@ -1767,16 +1781,18 @@
       const body = stripAnswerNoise(data.answer);
 
       els.thread.innerHTML = `
-        <div class="user-query">
-          <div class="eyebrow">
-            <span class="material-symbols-outlined" style="font-size:16px">person_search</span>
-            Incoming User Query
-            <span class="pill-tag warn" style="margin-left:auto">Non-Compliant</span>
+        <div class="card composer-card active-query-panel">
+          <div class="composer-meta">
+            <span class="active-query-label">
+              Active Query Prompt
+              <span class="pill-tag warn">Non-Compliant</span>
+            </span>
+            <button class="new-btn" type="button" data-new-question aria-label="Start a new question">
+              <span class="material-symbols-outlined new-btn-icon" aria-hidden="true">restart_alt</span>
+              New
+            </button>
           </div>
-          <p style="display:flex;gap:8px;align-items:flex-start">
-            <span class="material-symbols-outlined" style="color:var(--error);flex-shrink:0">do_not_disturb_on</span>
-            <span>${escapeHtml(question)}</span>
-          </p>
+          <p class="active-query-text">${escapeHtml(question)}</p>
         </div>
         <article class="refusal-card${isError ? " error-state" : ""}">
           <header>
@@ -1955,21 +1971,12 @@
     });
     els.stopBtn.addEventListener("click", stopAsk);
 
-    els.newQuestion.addEventListener("click", () => {
-      els.newQuestion.classList.remove("is-spinning");
-      void els.newQuestion.offsetWidth;
-      els.newQuestion.classList.add("is-spinning");
-      window.setTimeout(() => els.newQuestion.classList.remove("is-spinning"), 480);
-
-      state.schemeId = null;
-      state.factId = null;
-      setContext(null);
-      renderSchemes();
-      renderFacts();
-      showHome();
-    });
-
     els.thread.addEventListener("click", async (e) => {
+      const newBtn = e.target.closest("[data-new-question]");
+      if (newBtn) {
+        startNewQuestion(newBtn);
+        return;
+      }
       const copyTextBtn = e.target.closest("[data-copy-text]");
       if (copyTextBtn) {
         const node = document.getElementById(copyTextBtn.dataset.copyText);

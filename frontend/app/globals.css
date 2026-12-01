@@ -475,6 +475,7 @@
     .composer-card { padding: 16px; }
     .composer-meta {
       display: flex;
+      align-items: center;
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 8px;
@@ -485,6 +486,20 @@
       color: var(--on-surface-variant);
     }
     .composer-meta .hint { color: var(--secondary); display: inline-flex; align-items: center; gap: 4px; text-transform: none; letter-spacing: 0; font-size: 11px; }
+    .active-query-panel { margin-bottom: 12px; }
+    .active-query-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .active-query-text {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--primary);
+      line-height: 1.4;
+    }
     .composer-field {
       display: flex;
       align-items: flex-end;
@@ -917,22 +932,25 @@
     }
     .ghost-btn:hover { background: var(--surface-high); }
 
-    /* New button — Animate UI press + icon spin (subtle) */
+    /* New button — compact corner control on Active Query Prompt */
     .new-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 42px;
-      min-width: 200px;
-      padding: 8px 36px;
-      border-radius: 10px;
+      flex-shrink: 0;
+      min-height: 32px;
+      min-width: 0;
+      margin-left: auto;
+      padding: 6px 12px;
+      border-radius: 8px;
       border: 1px solid var(--mint-border);
       background: var(--secondary-container);
       color: var(--primary);
       font-weight: 700;
-      font-size: 12px;
+      font-size: 11px;
       letter-spacing: 0.02em;
-      gap: 8px;
+      text-transform: none;
+      gap: 6px;
       box-shadow: var(--shadow);
       transition:
         background 0.2s cubic-bezier(0.25, 0.1, 0.25, 1),
@@ -954,7 +972,7 @@
       outline-offset: 2px;
     }
     .new-btn-icon {
-      font-size: 20px !important;
+      font-size: 16px !important;
       font-variation-settings: "FILL" 1, "wght" 600, "GRAD" 0, "opsz" 20;
       display: inline-block;
       transform-origin: center;
@@ -998,16 +1016,6 @@
     html.dock-has-context {
       --dock-h: var(--dock-h-expanded);
     }
-    .context-bar {
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 4px 16px 12px;
-      padding: 0;
-      border: 0;
-    }
-    .context-bar[hidden] { display: none; }
     .dock-form {
       display: flex; align-items: center; gap: 8px;
       background: var(--surface-lowest);
