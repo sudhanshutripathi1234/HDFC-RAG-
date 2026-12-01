@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, PointerEvent, useEffect, useRef, useState } from "react";
+import { ActiveQueryPrompt } from "@/components/ActiveQueryPrompt";
 import {
   ChatPayload,
   FACTS,
@@ -331,11 +332,6 @@ export function FactsApp() {
     abortRef.current?.abort();
   }
 
-  function onHomeSubmit(event: FormEvent) {
-    event.preventDefault();
-    void ask(homeValue);
-  }
-
   function onDockSubmit(event: FormEvent) {
     event.preventDefault();
     if (loading) return;
@@ -439,46 +435,11 @@ export function FactsApp() {
                 </div>
               </div>
 
-              <div className="card composer-card">
-                <div className="composer-meta">
-                  <label htmlFor="home-input">Active Query Prompt</label>
-                </div>
-                <form className="composer-field" onSubmit={onHomeSubmit}>
-                  <textarea
-                    id="home-input"
-                    rows={2}
-                    maxLength={500}
-                    placeholder="Query scheme facts..."
-                    aria-label="Ask a factual question about an HDFC Direct Growth scheme"
-                    value={homeValue}
-                    onChange={(event) => setHomeValue(event.target.value)}
-                    onKeyDown={(event) => {
-                      if (event.key === "Enter" && !event.shiftKey) {
-                        event.preventDefault();
-                        void ask(homeValue);
-                      }
-                    }}
-                  />
-                  <div className="composer-actions">
-                    <button
-                      className="clear-btn"
-                      type="button"
-                      aria-label="Clear input"
-                      hidden={!homeValue.trim()}
-                      onClick={() => setHomeValue("")}
-                    >
-                      <Icon name="close" />
-                    </button>
-                    <button className="send-btn" type="submit" aria-label="Ask">
-                      <Icon name="arrow_upward" />
-                    </button>
-                  </div>
-                </form>
-                <p className="tip">
-                  <Icon name="lightbulb" />
-                  <span><strong>Tip:</strong> Ask one scheme + one fact (e.g. exit load of Small Cap).</span>
-                </p>
-              </div>
+              <ActiveQueryPrompt
+                value={homeValue}
+                onChange={setHomeValue}
+                onAsk={(question) => void ask(question)}
+              />
             </div>
           </section>
 

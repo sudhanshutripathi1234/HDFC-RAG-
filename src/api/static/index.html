@@ -520,14 +520,60 @@
       border: 1px solid var(--outline-variant);
       border-radius: var(--radius-lg);
       padding: 8px 8px 8px 12px;
-      transition: border-color 120ms ease-out, box-shadow 120ms ease-out;
+      transform-origin: center;
+      transition: border-color 120ms ease-out, box-shadow 120ms ease-out, background 160ms ease-out, transform 180ms cubic-bezier(0.2, 0, 0, 1);
     }
-    .composer-field:focus-within {
+    .composer-field:focus-within,
+    .composer-field.is-focused {
       border-color: var(--primary);
-      box-shadow: 0 0 0 2px color-mix(in srgb, var(--secondary-container) 55%, transparent);
+      background: color-mix(in srgb, var(--surface-lowest) 88%, var(--secondary-container));
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--secondary-container) 55%, transparent),
+        0 10px 24px -16px color-mix(in srgb, var(--primary) 45%, transparent);
+      transform: translateY(-2px) scale(1.012);
+    }
+    .composer-input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      display: flex;
+    }
+    .composer-placeholder {
+      position: absolute;
+      inset: 8px 0 auto 0;
+      pointer-events: none;
+      color: var(--outline);
+      font-size: 14px;
+      line-height: 1.45;
+      display: inline-flex;
+      align-items: center;
+      gap: 1px;
+      z-index: 0;
+    }
+    .composer-placeholder[hidden] { display: none; }
+    .composer-cursor {
+      display: inline-block;
+      width: 1px;
+      height: 16px;
+      margin-left: 1px;
+      background: var(--secondary);
+      transform: translateY(2px);
+      animation: composer-caret 1s steps(1) infinite;
+    }
+    @keyframes composer-caret {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .composer-field { transition: border-color 120ms ease, box-shadow 120ms ease, background 160ms ease; }
+      .composer-field:focus-within,
+      .composer-field.is-focused { transform: none; }
+      .composer-cursor { animation: none; opacity: 1; }
     }
     .composer-field textarea {
+      position: relative;
+      z-index: 1;
       flex: 1;
+      width: 100%;
       resize: none;
       border: 0;
       background: transparent;
@@ -537,9 +583,16 @@
       line-height: 1.45;
       font-size: 14px;
       padding: 8px 0;
+      color: var(--on-surface);
     }
     .composer-field textarea::placeholder { color: var(--outline); }
     .composer-actions { display: flex; align-items: center; gap: 4px; }
+    .composer-actions .send-btn,
+    .composer-actions .clear-btn {
+      transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .composer-actions .send-btn:active,
+    .composer-actions .clear-btn:active { transform: scale(0.97); }
     .clear-btn {
       width: 28px; height: 28px; border-radius: 999px;
       display: grid; place-items: center; color: var(--on-surface-variant);
@@ -1256,7 +1309,12 @@
               <label for="home-input">Active Query Prompt</label>
             </div>
             <form id="home-form" class="composer-field">
-              <textarea id="home-input" rows="2" maxlength="500" placeholder="Query scheme facts..." aria-label="Ask a factual question about an HDFC Direct Growth scheme"></textarea>
+              <div class="composer-input-wrap">
+                <span class="composer-placeholder" id="home-placeholder" aria-hidden="true">
+                  <span id="home-placeholder-text"></span><span class="composer-cursor" aria-hidden="true"></span>
+                </span>
+                <textarea id="home-input" rows="2" maxlength="500" placeholder="" aria-label="Drop your question here"></textarea>
+              </div>
               <div class="composer-actions">
                 <button class="clear-btn" id="home-clear" type="button" aria-label="Clear input" hidden>
                   <span class="material-symbols-outlined" style="font-size:18px">close</span>
@@ -1413,6 +1471,8 @@
       homeForm: document.getElementById("home-form"),
       homeInput: document.getElementById("home-input"),
       homeClear: document.getElementById("home-clear"),
+      homePlaceholder: document.getElementById("home-placeholder"),
+      homePlaceholderText: document.getElementById("home-placeholder-text"),
       dockForm: document.getElementById("dock-form"),
       dockInput: document.getElementById("dock-input"),
       dockSend: document.getElementById("dock-send"),
@@ -1458,8 +1518,75 @@
       localStorage.setItem("hdfc-mf-theme", dark ? "dark" : "light");
     }
 
+    const PLACEHOLDER_COPY = "Drop your question here";
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let placeholderTimer = null;
+    let placeholderFocused = false;
+    let placeholderPhase = "typing";
+    let placeholderCount = 0;
+
+    function syncComposerPlaceholder() {
+      const empty = !els.homeInput.value.trim();
+      if (!els.homePlaceholder) return;
+      if (!empty) {
+        els.homePlaceholder.hidden = true;
+        stopPlaceholderTyping();
+        return;
+      }
+      els.homePlaceholder.hidden = false;
+      if (placeholderFocused || reduceMotion) {
+        stopPlaceholderTyping();
+        els.homePlaceholderText.textContent = PLACEHOLDER_COPY;
+        return;
+      }
+      startPlaceholderTyping();
+    }
+
+    function stopPlaceholderTyping() {
+      if (placeholderTimer) {
+        window.clearTimeout(placeholderTimer);
+        placeholderTimer = null;
+      }
+    }
+
+    function startPlaceholderTyping() {
+      stopPlaceholderTyping();
+      placeholderPhase = "typing";
+      placeholderCount = 0;
+      els.homePlaceholderText.textContent = "";
+      const step = () => {
+        if (placeholderFocused || els.homeInput.value.trim()) return;
+        if (placeholderPhase === "typing") {
+          if (placeholderCount < PLACEHOLDER_COPY.length) {
+            placeholderCount += 1;
+            els.homePlaceholderText.textContent = PLACEHOLDER_COPY.slice(0, placeholderCount);
+            placeholderTimer = window.setTimeout(step, 55);
+          } else {
+            placeholderPhase = "holding";
+            placeholderTimer = window.setTimeout(step, 1600);
+          }
+          return;
+        }
+        if (placeholderPhase === "holding") {
+          placeholderPhase = "erasing";
+          placeholderTimer = window.setTimeout(step, 55);
+          return;
+        }
+        if (placeholderCount > 0) {
+          placeholderCount -= 1;
+          els.homePlaceholderText.textContent = PLACEHOLDER_COPY.slice(0, placeholderCount);
+          placeholderTimer = window.setTimeout(step, 55);
+        } else {
+          placeholderPhase = "typing";
+          placeholderTimer = window.setTimeout(step, 55);
+        }
+      };
+      placeholderTimer = window.setTimeout(step, 55);
+    }
+
     function updateClearVisibility() {
       els.homeClear.hidden = !els.homeInput.value.trim();
+      syncComposerPlaceholder();
     }
 
     function syncDockSpace() {
@@ -1904,6 +2031,16 @@
     });
 
     els.homeInput.addEventListener("input", updateClearVisibility);
+    els.homeInput.addEventListener("focus", () => {
+      placeholderFocused = true;
+      els.homeForm.classList.add("is-focused");
+      syncComposerPlaceholder();
+    });
+    els.homeInput.addEventListener("blur", () => {
+      placeholderFocused = false;
+      els.homeForm.classList.remove("is-focused");
+      syncComposerPlaceholder();
+    });
     els.homeInput.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !e.shiftKey) {
         e.preventDefault();
