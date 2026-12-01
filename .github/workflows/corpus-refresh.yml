@@ -1,4 +1,5 @@
 # Daily corpus refresh at 10:30 AM IST (05:00 UTC).
+# Commits processed facts to main → Vercel + Railway redeploy from GitHub.
 # GitHub cron can drift by several minutes; use workflow_dispatch to run early.
 name: Corpus refresh
 
@@ -26,13 +27,17 @@ concurrency:
 
 jobs:
   refresh:
-    name: Fetch → parse → chunk
+    name: Fetch → parse → chunk → deploy trigger
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Needed so the bot can push corpus commits that trigger Vercel/Railway.
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -50,7 +55,8 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
         run: |
-          if [ "${{ github.event.inputs.skip_fetch }}" = "true" ]; then
+          SKIP_FETCH="${{ github.event.inputs.skip_fetch }}"
+          if [ "$SKIP_FETCH" = "true" ]; then
             python -m src.scheduler.refresh --ci --skip-fetch
           else
             python -m src.scheduler.refresh --ci
@@ -73,15 +79,30 @@ jobs:
           path: data/processed/refresh_report.json
           if-no-files-found: warn
 
-      - name: Commit updated processed corpus
+      - name: Commit and push updated processed corpus
+        id: push_corpus
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Commit only tracked fact files (not the ephemeral refresh_report.json).
           git add data/processed/hdfc-*.json data/processed/chunks.json
           if git diff --staged --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No corpus changes to commit."
           else
             git commit -m "chore: refresh mutual-fund corpus ($(date -u +%Y-%m-%d))"
-            git push
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Pushed corpus update to ${GITHUB_REF_NAME}."
+          fi
+
+      - name: Deploy note (Vercel + Railway)
+        run: |
+          if [ "${{ steps.push_corpus.outputs.changed }}" = "true" ]; then
+            echo "Corpus commit pushed to ${GITHUB_REF_NAME}."
+            echo "Connected GitHub apps will redeploy:"
+            echo "  - Vercel (Next.js UI in frontend/)"
+            echo "  - Railway (FastAPI + Chroma rebuild from chunks.json on boot)"
+          else
+            echo "Corpus unchanged — no deploy trigger from this run."
           fi

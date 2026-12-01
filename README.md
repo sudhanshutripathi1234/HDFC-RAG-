@@ -117,7 +117,8 @@ Workflow: [`.github/workflows/corpus-refresh.yml`](.github/workflows/corpus-refr
 | | |
 | --- | --- |
 | Schedule | **10:30 Asia/Kolkata** → cron `0 5 * * *` (UTC) |
-| Steps | fetch → parse → chunk → validate → commit `data/processed/` |
+| Steps | fetch → parse → chunk → validate → commit `data/processed/` → push `main` |
+| Deploys | Push to `main` triggers **Vercel** (UI) and **Railway** (API). Railway reindexes Chroma from `chunks.json` when the corpus fingerprint changes. |
 | Manual run | Actions → **Corpus refresh** → **Run workflow** |
 
 CI skips Chroma (gitignored / local-only). After pulling refreshed processed files locally:
@@ -126,7 +127,7 @@ CI skips Chroma (gitignored / local-only). After pulling refreshed processed fil
 python -m src.ingest.cli --skip-fetch
 ```
 
-Requires the repo on GitHub with Actions enabled and write access for `GITHUB_TOKEN` (default on `contents: write`).
+Requires the repo on GitHub with Actions enabled and write access for `GITHUB_TOKEN` (default on `contents: write`). Keep Vercel and Railway connected to this GitHub repo so scheduled corpus commits auto-redeploy.
 
 ### Local refresh
 

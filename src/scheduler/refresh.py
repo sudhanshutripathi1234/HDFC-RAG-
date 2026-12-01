@@ -10,6 +10,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from datetime import datetime, timezone
@@ -21,6 +22,11 @@ from src.ingest.cli import run_pipeline
 from src.ingest.parse import FACT_FIELDS
 
 CORE_FACT_TYPES = ("expense_ratio", "exit_load", "min_sip", "riskometer", "benchmark", "nav")
+
+
+def chunks_fingerprint(chunks_path: Path) -> str:
+    """Stable content hash so Railway reindexes after scheduled corpus refreshes."""
+    return hashlib.sha256(chunks_path.read_bytes()).hexdigest()
 
 
 def corpus_freshness(config: Optional[Dict[str, Any]] = None) -> dict:

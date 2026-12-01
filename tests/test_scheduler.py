@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
-from src.scheduler.refresh import corpus_freshness, validate_corpus
+from pathlib import Path
+
+from src.config import load_config, resolve_path
+from src.scheduler.refresh import chunks_fingerprint, corpus_freshness, validate_corpus
 
 
 def test_validate_corpus_passes_on_current_processed():
@@ -17,3 +20,12 @@ def test_corpus_freshness_reports_schemes():
     assert summary["schemes_in_chunks"] == 5
     assert summary["fact_last_updated_dates"]
     assert summary["chunks_mtime_utc"]
+
+
+def test_chunks_fingerprint_is_stable():
+    chunks_path = resolve_path(load_config()["paths"]["chunks_path"])
+    assert chunks_path.exists()
+    first = chunks_fingerprint(chunks_path)
+    second = chunks_fingerprint(Path(chunks_path))
+    assert first == second
+    assert len(first) == 64

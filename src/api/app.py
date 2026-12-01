@@ -18,6 +18,7 @@ from pydantic import BaseModel, Field, field_validator
 from src.config import load_config, resolve_path
 from src.rag.pipeline import ask
 from src.rag.pii import redact_pii
+from src.scheduler.refresh import chunks_fingerprint
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 logger = logging.getLogger("mf_faq.api")
@@ -38,7 +39,7 @@ def _cors_origins() -> List[str]:
 
 
 def _ensure_vector_index() -> None:
-    """Build Chroma from chunks.json when the index is missing (Railway ephemeral disk)."""
+    """Build/refresh Chroma from chunks.json (Railway disk is ephemeral or may be stale)."""
     from src.ingest.index import get_collection, index_chunks
 
     cfg = load_config()
@@ -46,14 +47,22 @@ def _ensure_vector_index() -> None:
     if not chunks_path.exists():
         raise RuntimeError(f"Missing corpus chunks at {chunks_path}")
 
+    chroma_dir = resolve_path(cfg["paths"]["chroma_dir"])
+    marker = chroma_dir / ".chunks_sha256"
+    fingerprint = chunks_fingerprint(chunks_path)
+
     _, collection = get_collection(cfg)
     count = collection.count()
     expected = len(cfg.get("schemes", [])) * 11
-    if count < expected:
-        logger.info("chroma empty/incomplete (%s/%s) — indexing from chunks.json", count, expected)
+    marker_ok = marker.exists() and marker.read_text(encoding="utf-8").strip() == fingerprint
+    if count < expected or not marker_ok:
+        reason = "empty/incomplete" if count < expected else "corpus fingerprint changed"
+        logger.info("chroma %s (%s/%s) — indexing from chunks.json", reason, count, expected)
         index_chunks(config=cfg)
+        chroma_dir.mkdir(parents=True, exist_ok=True)
+        marker.write_text(fingerprint, encoding="utf-8")
     else:
-        logger.info("chroma ready (%s vectors)", count)
+        logger.info("chroma ready (%s vectors, fingerprint match)", count)
 
 
 @asynccontextmanager
