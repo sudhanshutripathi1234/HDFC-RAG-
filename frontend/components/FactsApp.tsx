@@ -3,7 +3,6 @@
 import { FormEvent, PointerEvent, useEffect, useRef, useState } from "react";
 import {
   ChatPayload,
-  EXAMPLES,
   FACTS,
   FactId,
   SCHEMES,
@@ -471,21 +470,6 @@ export function FactsApp() {
                   <Icon name="lightbulb" />
                   <span><strong>Tip:</strong> Ask one scheme + one fact (e.g. exit load of Small Cap).</span>
                 </p>
-                <div className="examples" aria-label="Example questions">
-                  <p className="section-label" style={{ margin: "12px 0 8px" }}><span>Example questions</span></p>
-                  <div className="fact-chips">
-                    {EXAMPLES.map((example) => (
-                      <button
-                        key={example.question}
-                        className="fact-chip example-q"
-                        type="button"
-                        onClick={() => void ask(example.question)}
-                      >
-                        {example.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
               </div>
             </div>
 

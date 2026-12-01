@@ -14,21 +14,6 @@ export const FACTS = [
   { id: "benchmark", label: "Benchmark", prompt: "benchmark" },
 ] as const;
 
-export const EXAMPLES = [
-  {
-    label: "exit load for HDFC Mid Cap Fund Direct Growth",
-    question: "What is the exit load for HDFC Mid Cap Fund Direct Growth?",
-  },
-  {
-    label: "benchmark of HDFC Silver ETF FoF Direct Growth",
-    question: "What is the benchmark of HDFC Silver ETF FoF Direct Growth?",
-  },
-  {
-    label: "minimum SIP for HDFC Large Cap Fund Direct Growth",
-    question: "What is the minimum SIP for HDFC Large Cap Fund Direct Growth?",
-  },
-] as const;
-
 export const RELATED_TEMPLATES = [
   { icon: "lock_clock", label: "Exit load", prompt: "exit load" },
   { icon: "speed", label: "Riskometer rating", prompt: "riskometer" },

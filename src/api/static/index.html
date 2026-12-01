@@ -1279,14 +1279,6 @@
               <span class="material-symbols-outlined">lightbulb</span>
               <span><strong>Tip:</strong> Ask one scheme + one fact (e.g. exit load of Small Cap).</span>
             </p>
-            <div class="examples" aria-label="Example questions">
-              <p class="section-label" style="margin:12px 0 8px"><span>Example questions</span></p>
-              <div class="fact-chips" id="example-questions">
-                <button class="fact-chip example-q" type="button" data-q="What is the exit load for HDFC Mid Cap Fund Direct Growth?">exit load for HDFC Mid Cap Fund Direct Growth</button>
-                <button class="fact-chip example-q" type="button" data-q="What is the benchmark of HDFC Silver ETF FoF Direct Growth?">benchmark of HDFC Silver ETF FoF Direct Growth</button>
-                <button class="fact-chip example-q" type="button" data-q="What is the minimum SIP for HDFC Large Cap Fund Direct Growth?">minimum SIP for HDFC Large Cap Fund Direct Growth</button>
-              </div>
-            </div>
           </div>
 
         </div>
@@ -1903,15 +1895,6 @@
       state.factId = btn.dataset.fact;
       renderFacts();
       syncPromptFromSelection();
-    });
-
-    document.getElementById("example-questions").addEventListener("click", (e) => {
-      const btn = e.target.closest(".example-q");
-      if (!btn) return;
-      const q = btn.dataset.q || btn.textContent.trim();
-      els.homeInput.value = q;
-      updateClearVisibility();
-      ask(q);
     });
 
     els.homeForm.addEventListener("submit", (e) => {
