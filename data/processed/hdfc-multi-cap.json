@@ -3,13 +3,13 @@
   "scheme_name": "HDFC Multi Cap Fund (Direct Growth)",
   "amc": "HDFC",
   "source_url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
-  "last_updated": "2026-12-07",
-  "retrieved_at": "2026-12-08T16:12:52.336702+00:00",
+  "last_updated": "2026-12-09",
+  "retrieved_at": "2026-12-09T18:42:07.066644+00:00",
   "category": "Equity",
   "sub_category": "Multi Cap",
   "process_docs_url": "https://groww.in/help",
   "fields": {
-    "expense_ratio": "0.94% (as of 2026-12-07)",
+    "expense_ratio": "0.94% (as of 2026-12-09)",
     "exit_load": "Exit load of 1% if redeemed within 1 year.",
     "min_sip": "\u20b9100",
     "lock_in": "Not applicable (scheme is not an ELSS / tax-saver fund).",
@@ -17,14 +17,14 @@
     "benchmark": "Nifty 500 Multicap 50:25:25 Total Return Index",
     "category": "Equity",
     "sub_category": "Multi Cap",
-    "nav": "\u20b920.436 (as of 2026-12-07)",
+    "nav": "\u20b920.519 (as of 2026-12-09)",
     "process_docs": "You can download mutual fund statements and capital gains reports from your distributor or AMC investor portal (for Groww users: Profile \u2192 Reports). Always verify the latest process on the official AMC or platform help pages.",
     "factsheet_link": "https://www.hdfcfund.com"
   },
   "parser": {
     "used_next_data": true,
     "fund_name": "HDFC Multi Cap Fund",
-    "nav": "20.436",
-    "nav_date": "07-Dec-2026"
+    "nav": "20.519",
+    "nav_date": "09-Dec-2026"
   }
 }
