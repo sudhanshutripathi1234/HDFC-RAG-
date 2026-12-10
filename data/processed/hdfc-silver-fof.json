@@ -3,13 +3,13 @@
   "scheme_name": "HDFC Silver ETF FoF (Direct Growth)",
   "amc": "HDFC",
   "source_url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
-  "last_updated": "2026-12-09",
-  "retrieved_at": "2026-12-09T18:42:07.062281+00:00",
+  "last_updated": "2026-12-10",
+  "retrieved_at": "2026-12-10T20:34:41.302838+00:00",
   "category": "Commodities",
   "sub_category": "Silver",
   "process_docs_url": "https://groww.in/help",
   "fields": {
-    "expense_ratio": "0.22% (as of 2026-12-09)",
+    "expense_ratio": "0.22% (as of 2026-12-10)",
     "exit_load": "Exit load of 1%, if redeemed within 15 days.",
     "min_sip": "\u20b9100",
     "lock_in": "Not applicable (scheme is not an ELSS / tax-saver fund).",
@@ -17,14 +17,14 @@
     "benchmark": "Domestic Price of Silver",
     "category": "Commodities",
     "sub_category": "Silver",
-    "nav": "\u20b925.6245 (as of 2026-12-09)",
+    "nav": "\u20b925.6209 (as of 2026-12-10)",
     "process_docs": "You can download mutual fund statements and capital gains reports from your distributor or AMC investor portal (for Groww users: Profile \u2192 Reports). Always verify the latest process on the official AMC or platform help pages.",
     "factsheet_link": "https://www.hdfcfund.com"
   },
   "parser": {
     "used_next_data": true,
-    "fund_name": "HDFC Silver ETF FoF",
-    "nav": "25.6245",
-    "nav_date": "09-Dec-2026"
+    "fund_name": "HDFC Silver ETF FoF Fund",
+    "nav": "25.6209",
+    "nav_date": "10-Dec-2026"
   }
 }

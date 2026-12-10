@@ -3,13 +3,13 @@
   "scheme_name": "HDFC Mid Cap Fund (Direct Growth)",
   "amc": "HDFC",
   "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
-  "last_updated": "2026-12-09",
-  "retrieved_at": "2026-12-09T18:42:07.023400+00:00",
+  "last_updated": "2026-12-10",
+  "retrieved_at": "2026-12-10T20:34:41.267233+00:00",
   "category": "Equity",
   "sub_category": "Mid Cap",
   "process_docs_url": "https://groww.in/help",
   "fields": {
-    "expense_ratio": "0.73% (as of 2026-12-09)",
+    "expense_ratio": "0.73% (as of 2026-12-10)",
     "exit_load": "Exit load of 1% if redeemed within 1 year.",
     "min_sip": "\u20b9100",
     "lock_in": "Not applicable (scheme is not an ELSS / tax-saver fund).",
@@ -17,14 +17,14 @@
     "benchmark": "NIFTY Midcap 150 Total Return Index",
     "category": "Equity",
     "sub_category": "Mid Cap",
-    "nav": "\u20b9234.93 (as of 2026-12-09)",
+    "nav": "\u20b9232.817 (as of 2026-12-10)",
     "process_docs": "You can download mutual fund statements and capital gains reports from your distributor or AMC investor portal (for Groww users: Profile \u2192 Reports). Always verify the latest process on the official AMC or platform help pages.",
     "factsheet_link": "https://www.hdfcfund.com"
   },
   "parser": {
     "used_next_data": true,
     "fund_name": "HDFC Mid Cap Fund",
-    "nav": "234.93",
-    "nav_date": "09-Dec-2026"
+    "nav": "232.817",
+    "nav_date": "10-Dec-2026"
   }
 }
