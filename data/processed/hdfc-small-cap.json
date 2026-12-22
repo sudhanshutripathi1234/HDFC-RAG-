@@ -3,13 +3,13 @@
   "scheme_name": "HDFC Small Cap Fund (Direct Growth)",
   "amc": "HDFC",
   "source_url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
-  "last_updated": "2026-12-18",
-  "retrieved_at": "2026-12-21T12:35:24.093098+00:00",
+  "last_updated": "2026-12-21",
+  "retrieved_at": "2026-12-22T12:24:43.153895+00:00",
   "category": "Equity",
   "sub_category": "Small Cap",
   "process_docs_url": "https://groww.in/help",
   "fields": {
-    "expense_ratio": "0.79% (as of 2026-12-18)",
+    "expense_ratio": "0.79% (as of 2026-12-21)",
     "exit_load": "Exit load of 1% if redeemed within 1 year",
     "min_sip": "\u20b9100",
     "lock_in": "Not applicable (scheme is not an ELSS / tax-saver fund).",
@@ -17,14 +17,14 @@
     "benchmark": "BSE 250 SmallCap Total Return Index",
     "category": "Equity",
     "sub_category": "Small Cap",
-    "nav": "\u20b9157.078 (as of 2026-12-18)",
+    "nav": "\u20b9155.428 (as of 2026-12-21)",
     "process_docs": "You can download mutual fund statements and capital gains reports from your distributor or AMC investor portal (for Groww users: Profile \u2192 Reports). Always verify the latest process on the official AMC or platform help pages.",
     "factsheet_link": "https://www.hdfcfund.com"
   },
   "parser": {
     "used_next_data": true,
     "fund_name": "HDFC Small Cap Fund",
-    "nav": "157.078",
-    "nav_date": "18-Dec-2026"
+    "nav": "155.428",
+    "nav_date": "21-Dec-2026"
   }
 }
